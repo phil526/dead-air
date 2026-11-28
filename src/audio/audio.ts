@@ -403,6 +403,9 @@ export class GameAudio {
     if (!this.ctx || this.ctx.state !== 'running') return;
     const gap = GAP[name];
     if (gap && !this.ok(name, gap)) return;
+    // the menus use PALAX's sounds in both sound sets: a tick as the highlight moves or steps back, a three-bell chime on a choice
+    if ((name === 'move' || name === 'back') && this.chimePlay('tick')) return;
+    if (name === 'select' && this.chimePlay('chime')) return;
     const r = 0.92 + Math.random() * 0.16;
     if (this.sample(name, VARIED.has(name) ? r : 1)) {
       if (name === 'hurt') this.crowd('ooh');
@@ -441,10 +444,10 @@ export class GameAudio {
       case 'slam': this.noise(0.7, 0.6, 'lowpass', 700, 50); this.tone(70, 0.6, 'sine', 0.6, 26); break;
       case 'up': this.tone(660, 0.1, 'square', 0.06, 990); break;
       case 'down': this.tone(440, 0.16, 'square', 0.05, 260); break;
-      // the menus use PALAX's sounds: a tick as the highlight moves or steps back, a three-bell chime on a choice
-      case 'move': if (!this.chimePlay('tick')) this.tone(700, 0.04, 'square', 0.05); break;
-      case 'select': if (!this.chimePlay('chime')) { this.tone(880, 0.06, 'square', 0.07); this.tone(1320, 0.1, 'square', 0.07, 0, 0.05); } break;
-      case 'back': if (!this.chimePlay('tick')) this.tone(520, 0.08, 'square', 0.06, 360); break;
+      // only reached if the tick and chime could not be built
+      case 'move': this.tone(700, 0.04, 'square', 0.05); break;
+      case 'select': this.tone(880, 0.06, 'square', 0.07); this.tone(1320, 0.1, 'square', 0.07, 0, 0.05); break;
+      case 'back': this.tone(520, 0.08, 'square', 0.06, 360); break;
       case 'countdown': this.tone(880, 0.12, 'square', 0.08); break;
       case 'tvOn': this.noise(0.4, 0.22, 'highpass', 3000, 6000, 0.7); this.tone(15000, 0.5, 'sine', 0.012, 9000); this.tone(90, 0.12, 'sine', 0.3, 40); break;
       case 'babble': { const f = 150 + Math.random() * 110; this.tone(f, 0.07, 'sawtooth', 0.07, f * (0.85 + Math.random() * 0.4)); this.tone(f * 2.5, 0.05, 'square', 0.025); } break;

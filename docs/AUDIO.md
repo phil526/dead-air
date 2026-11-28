@@ -89,6 +89,7 @@ Effects (cut = the part of the download that is used; level = how loud the game 
 - **`move`, `select` and `back`** (the menus) have no recording: both takes of `select` and `back`
   were silent or two faint clicks. Since 0.14 the menus use the sounds of PALAX First Flight, at
   Philip's request: its tick for moving and going back, its three-bell chime for a choice. They are
+  The recorded `move` click of 0.12 is no longer played (the file stays as a fallback). They are
   worked out in the game from PALAX's own recipes (`src/audio/chimes.ts`; the toolkit
   `src/audio/palaxdsp.ts` is PALAX's `src/audio/dsp.ts` unchanged) and play in both sound sets.
   `CHIME_LEVEL` sets how loud: 0.28 and 0.25, against PALAX's 0.5 and 0.55, because this game's

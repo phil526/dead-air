@@ -57,7 +57,7 @@ check(await A(() => window.__deadair.audio.say('win', 2)) === true, 'an urgent l
 await page.waitForTimeout(250);
 check(await A(() => window.__deadair.audio.talking && window.__deadair.audio.duck.gain.value < 0.75), 'the music steps back while he talks');
 check(await A(() => window.__deadair.audio.say('combo')) === false, 'small talk is dropped while he is talking');
-check(await A(() => window.__deadair.audio.say('break', 1)) === false && await A(() => !!window.__deadair.audio.voiceNext), 'a line that matters waits its turn');
+check(await A(() => { const a = window.__deadair.audio; return a.say('break', 1) === false && !!a.voiceNext; }), 'a line that matters waits its turn');
 await page.waitForFunction(() => /^vo_break/.test(window.__deadair.audio.spoken.at(-1)), null, { timeout: 9000 }).catch(() => {});
 check(/^vo_break/.test(await A(() => window.__deadair.audio.spoken.at(-1))), 'and is spoken when he has finished: ' + (await A(() => window.__deadair.audio.spoken.slice(-2).join(', '))));
 check(await A(() => window.__deadair.audio.say('die', 2)) === true && /^vo_die/.test(await A(() => window.__deadair.audio.spoken.at(-1))), 'an urgent line cuts in over another');
@@ -68,8 +68,8 @@ check(await A(() => { const a = window.__deadair.audio; a.voiceOn = false; const
 const guns = await A(() => { const a = window.__deadair.audio; a.plays = {}; a.last = {}; a.play('rifle'); a.play('energy'); a.crowd('win'); return a.report().played; });
 check(guns.rifle === 1 && guns.energy === 1 && guns.crowd_win === 1, 'the gunshot, the energy bolt and the round-win crowd play from recordings');
 // the menu sounds shared with PALAX: a tick as the highlight moves, a three-bell chime on a choice
-const menuSounds = await A(() => { const a = window.__deadair.audio; a.plays = {}; a.play('move'); a.play('select'); a.play('back'); return { played: a.report().played, tick: a.chimes.tick.duration, chime: a.chimes.chime.duration }; });
-check(menuSounds.played.menu_tick === 2 && menuSounds.played.menu_chime === 1, 'menus: moving and going back tick, choosing chimes');
+const menuSounds = await A(() => { const a = window.__deadair.audio; a.plays = {}; a.last = {}; a.play('move'); a.play('select'); a.play('back'); return { played: a.report().played, tick: a.chimes.tick.duration, chime: a.chimes.chime.duration }; });
+check(menuSounds.played.menu_tick === 2 && menuSounds.played.menu_chime === 1, 'menus: moving and going back tick, choosing chimes (the recorded menu click is no longer used)');
 check(menuSounds.tick < 0.08 && menuSounds.chime > 0.9 && menuSounds.chime < 1.4, 'the tick is ' + menuSounds.tick.toFixed(3) + ' s and the chime rings for ' + menuSounds.chime.toFixed(2) + ' s');
 const oldSet = await A(() => { const a = window.__deadair.audio; a.useRecorded = false; a.plays = {}; a.play('select'); const n = a.report().played.menu_chime; a.useRecorded = true; return n; });
 check(oldSet === 1, 'the chime is the menu sound in both sound sets');
