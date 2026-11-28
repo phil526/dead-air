@@ -45,7 +45,7 @@ const DIFFS: Difficulty[] = ['easy', 'normal', 'hard'];
 const REWARD_ICON: Record<RewardId, string> = { speed: 'pk_speed', shield: 'pk_shield', life: 'pk_life', bonus: 'pk_star', power: 'pk_power' };
 const SEGMENTS = 12;
 const HEART = '<svg viewBox="0 0 16 15"><path d="M8 15S.5 10 .5 4.8C.5 2.2 2.5.5 4.600.5 6 .5 7.300 1.300 8 2.600 8.700 1.300 10 .5 11.400.5c2.100 0 4.100 1.700 4.100 4.300C15.500 10 8 15 8 15z"/></svg>';
-const VERSION = '0.14';
+const VERSION = '0.15';
 const img = (name: string, cls = '') => `<img class="${cls}" src="${ART[name] || ''}" alt="" draggable="false">`;
 /** Little line icons for the menu buttons, as on the approved menu sheet. */
 const ICON: Record<string, string> = {
@@ -267,7 +267,7 @@ export class UI {
         <div><h4>KEYBOARD + MOUSE</h4><b>WASD</b> move<br><b>Mouse</b> aim, <b>click</b> or <b>F</b> fire<br><b>Arrow keys</b> fire that way<br><b>Space</b> dodge &nbsp; <b>Esc</b> pause</div>
         <div><h4>TOUCH</h4><b>Left thumb</b> move<br><b>Right thumb</b> hold to fire, drag to aim<br><b>DASH</b> button to dodge</div>
         <div><h4>TWO PLAYERS</h4>Two controllers, or one controller plus the keyboard.<br>No controller: <b>WASD + mouse</b> and <b>Arrows + IJKL</b> (Right Shift dodges).</div>
-        <div><h4>THE SHOW</h4>Survive <b>${ch.waves.length} rounds</b>, then face <b>${ch.boss.name}</b>. Your <b>${weaponOf(ch, ch.startWeapon).name}</b> never runs dry and reloads itself. Pick up the ${ch.weapons.filter(w => w.id !== ch.startWeapon).map(w => `<b>${w.name}</b>`).join(', ')} while the ammo lasts. Dodging makes you untouchable for a moment.</div>
+        <div><h4>THE SHOW</h4>Survive <b>${ch.waves.length} rounds</b>, then face <b>${ch.boss.name}</b>. Your <b>${weaponOf(ch, ch.startWeapon).name}</b> never runs dry and never needs to reload. Pick up the ${ch.weapons.filter(w => w.id !== ch.startWeapon).map(w => `<b>${w.name}</b>`).join(', ')} while the ammo lasts. Dodging makes you untouchable for a moment.</div>
         <div><h4>RATINGS</h4>Keep the action coming to raise the <b>audience rating</b>: it multiplies your winnings up to <b>x5</b>. Fill it for a <b>sponsor drop</b>, and choose a <b>sponsor</b> in every commercial break. Yellow flashing floor means a hazard is about to fire.</div>
       </div>`;
     this.add(this.list(el), 'BACK', () => this.show('settings'), { icon: 'back' });
@@ -497,7 +497,8 @@ export class UI {
         im.src = ART['wpn_' + v] || '';
         im.title = weaponOf(ch, v).name;
       });
-      const ammo = p.reloadT > 0 ? 'RELOAD' : `${p.clip} / ${p.reserve === Infinity ? '∞' : p.reserve}`;
+      // a weapon with no magazine (the starting rifle) just shows that it never runs out
+      const ammo = p.reloadT > 0 ? 'RELOAD' : p.clip === Infinity ? '∞' : `${p.clip} / ${p.reserve === Infinity ? '∞' : p.reserve}`;
       this.set('ammo' + i, ammo, v => { const a = el.querySelector('.ammo') as HTMLElement; a.textContent = v; a.classList.toggle('re', v === 'RELOAD'); });
       const buffs = (p.shieldT > 0 ? 'SHIELD ' + Math.ceil(p.shieldT) + '  ' : '') + (p.speedT > 0 ? 'SPEED ' + Math.ceil(p.speedT) + '  ' : world.roundSpeed ? 'SPEED  ' : '')
         + (p.rapidT > 0 ? 'RAPID FIRE ' + Math.ceil(p.rapidT) + '  ' : '') + (p.damageT > 0 ? 'ENERGY ROUNDS ' + Math.ceil(p.damageT) : '');

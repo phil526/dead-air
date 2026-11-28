@@ -80,7 +80,7 @@ if (!only || only === 'keys') {
   check('HUD shows health, three lives, the Rating Rifle and pounds', await G(page, () => {
     const p = document.querySelector('.panel.p1');
     return p.querySelectorAll('.pips i').length === 10 && p.querySelectorAll('.hearts svg').length === 3 && /wpn_rifle|data:image/.test(p.querySelector('.wicon').src)
-      && p.querySelector('.ammo').textContent === '30 / ∞' && p.querySelector('.cash').textContent === '£0' && document.querySelector('.round').textContent === 'ROUND 1 OF 3';
+      && p.querySelector('.ammo').textContent === '∞' && p.querySelector('.cash').textContent === '£0' && document.querySelector('.round').textContent === 'ROUND 1 OF 3';
   }), await G(page, () => document.querySelector('.panel.p1 .ammo').textContent + ' ' + document.querySelector('.panel.p1 .cash').textContent));
   check('P2 panel is hidden for one contestant', await G(page, () => document.querySelector('.panel.p2').style.display === 'none'));
   if (shots) await page.screenshot({ path: `${shots}/e2e-start.png` });
@@ -107,11 +107,11 @@ if (!only || only === 'keys') {
   const aim2 = await G(page, () => ({ ax: window.__deadair.world.players[0].aimX, shots: window.__deadair.world.players[0].shots }));
   await page.keyboard.up('ArrowRight');
   check('arrow keys fire that way', aim2.ax > 0.9 && aim2.shots > aim.shots);
-  // emptying the magazine reloads it without being asked
-  await G(page, () => { window.__deadair.world.players[0].clip = 2; });
+  // the Rating Rifle has no magazine: it fires for as long as the key is held and never reloads
+  const shots0 = await G(page, () => { window.__reloads = 0; window.__watch = setInterval(() => { if (window.__deadair.world.players[0].reloadT > 0) window.__reloads++; }, 30); return window.__deadair.world.players[0].shots; });
   await page.keyboard.down('ArrowRight');
-  check('an empty magazine reloads by itself and says so', await waitState(page, () => window.__deadair.world.players[0].reloadT > 0 && document.querySelector('.panel.p1 .ammo').textContent === 'RELOAD', 8000));
-  check('the rifle is full again after the reload', await waitState(page, () => window.__deadair.world.players[0].clip > 20, 8000));
+  check('the rifle fires far past its old 30-shot magazine', await waitState(page, () => window.__deadair.world.players[0].weapon === 'rifle' && window.__deadair.world.players[0].shots - (window.__shots0 ??= window.__deadair.world.players[0].shots) >= 45, 30000), 'from ' + shots0 + ' shots');
+  check('and never stops to reload', await G(page, () => { clearInterval(window.__watch); return window.__reloads === 0 && document.querySelector('.panel.p1 .ammo').textContent === '∞'; }));
   await page.keyboard.up('ArrowRight');
   // the fire key, with no mouse in use, shoots at the nearest enemy
   await waitEnemies(page);

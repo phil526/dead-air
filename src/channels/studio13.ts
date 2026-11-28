@@ -26,11 +26,12 @@ export const STUDIO_13: ChannelDef = {
     stage: { x: 0, z: -14.1, r: 4.4 },
   },
 
-  // Sheet 08. The Rating Rifle is the weapon every contestant starts with.
+  // Sheet 08. The Rating Rifle is the weapon every contestant starts with. It has no magazine:
+  // it never reloads and never runs dry (Philip, 0.15). The three pick-ups keep theirs.
   startWeapon: 'rifle',
   weapons: [
     { id: 'rifle', name: 'RATING RIFLE', blurb: 'Balanced automatic rifle. Reliable and versatile.', kind: 'bullet',
-      rate: 8, dmg: 10, speed: 38, life: 1.0, clip: 30, reserve: Infinity, reload: 0.7, spread: 0.035, pellets: 1, arc: 0, radius: 0.3 },
+      rate: 8, dmg: 10, speed: 38, life: 1.0, clip: Infinity, reserve: Infinity, reload: 0, spread: 0.035, pellets: 1, arc: 0, radius: 0.3 },
     { id: 'showgun', name: 'SHOWGUN', blurb: 'High-damage shotgun. Great for crowd control.', kind: 'spread',
       rate: 2.3, dmg: 13, speed: 34, life: 0.44, clip: 6, reserve: 24, reload: 0.95, spread: 0.03, pellets: 7, arc: 0.62, radius: 0.28 },
     { id: 'launcher', name: 'SPOTLIGHT LAUNCHER', blurb: 'Fires explosive spotlight charges that stun and blast enemies.', kind: 'launcher',

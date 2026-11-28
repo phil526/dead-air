@@ -58,7 +58,7 @@ describe('contestants', () => {
     expect(w.players[0].z).toBeLessThan(-3);
   });
 
-  it('start with the Rating Rifle, which reloads by itself and never runs dry', () => {
+  it('start with the Rating Rifle, which never reloads and never runs dry', () => {
     const w = make();
     hold(w);
     const p = w.players[0];
@@ -66,12 +66,17 @@ describe('contestants', () => {
     step(w, 0.5, [input({ ax: 1, fire: true })]);
     expect(w.bullets.length).toBeGreaterThan(2);
     expect(w.bullets.every(b => b.vx > 0 && Math.abs(b.vz) < b.vx * 0.2)).toBe(true);
-    const clip = weaponOf(CH, 'rifle').clip;
+    const def = weaponOf(CH, 'rifle');
     w.events.length = 0;
-    step(w, 6, [input({ ax: 1, fire: true })]);
-    expect(p.shots).toBeGreaterThan(clip);                    // fired past one magazine
-    expect(w.events.some(e => e.type === 'reload' && !e.done)).toBe(true);
-    expect(w.events.some(e => e.type === 'reload' && e.done)).toBe(true);
+    const before = p.shots;
+    let paused = 0;
+    for (let t = 0; t < 10; t += 1 / 60) { w.step(1 / 60, [input({ ax: 1, fire: true })]); if (p.reloadT > 0) paused++; }
+    // ten seconds with the trigger held: every shot its rate of fire allows (7.5 a second at 60 steps
+    // a second), with no gap for a reload. The old 30-shot magazine managed about 64.
+    expect(p.shots - before).toBeGreaterThanOrEqual(Math.floor(10 * def.rate * 0.9));
+    expect(paused).toBe(0);
+    expect(w.events.some(e => e.type === 'reload')).toBe(false);
+    expect(p.clip).toBe(Infinity);
     expect(p.reserve).toBe(Infinity);
     expect(p.weapon).toBe('rifle');
   });
