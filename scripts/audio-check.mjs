@@ -55,9 +55,11 @@ await A(() => window.__deadair.audio.hush());
 await page.waitForTimeout(300);
 check(await A(() => window.__deadair.audio.say('win', 2)) === true, 'an urgent line is spoken at once');
 await page.waitForTimeout(250);
-check(await A(() => window.__deadair.audio.talking && window.__deadair.audio.duck.gain.value < 0.75), 'the music steps back while he talks');
-check(await A(() => window.__deadair.audio.say('combo')) === false, 'small talk is dropped while he is talking');
-check(await A(() => { const a = window.__deadair.audio; return a.say('break', 1) === false && !!a.voiceNext; }), 'a line that matters waits its turn');
+// one look at all three, at once: his shortest line lasts 1.4 seconds and a slow machine takes a while over each question
+const mid = await A(() => { const a = window.__deadair.audio; return { ducked: a.talking && a.duck.gain.value < 0.75, combo: a.say('combo'), brk: a.say('break', 1), queued: !!a.voiceNext }; });
+check(mid.ducked, 'the music steps back while he talks');
+check(mid.combo === false, 'small talk is dropped while he is talking');
+check(mid.brk === false && mid.queued, 'a line that matters waits its turn');
 await page.waitForFunction(() => /^vo_break/.test(window.__deadair.audio.spoken.at(-1)), null, { timeout: 9000 }).catch(() => {});
 check(/^vo_break/.test(await A(() => window.__deadair.audio.spoken.at(-1))), 'and is spoken when he has finished: ' + (await A(() => window.__deadair.audio.spoken.slice(-2).join(', '))));
 check(await A(() => window.__deadair.audio.say('die', 2)) === true && /^vo_die/.test(await A(() => window.__deadair.audio.spoken.at(-1))), 'an urgent line cuts in over another');
