@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.14 (28 Nov 2026)
+
+Philip, on the iPad version: "The sound is not working", and "I want to replace the menu with the
+chime that I use in the other games".
+
+- **Sound on iPad.** Nothing here can run an iPad, so the cause was not seen; the three likely ones
+  are all covered. (1) An iPad plays a web game's sound as "ambient" and mutes it in Silent Mode,
+  while videos still play: the game now asks for a "playback" audio session (iOS 16.4 and later),
+  and on older iPads keeps a silent looping clip going, which has the same effect. (2) Sound may
+  only start inside a tap, and an iPad counts the end of a touch, not its start: the game now
+  listens for every kind of tap, click and key, and starts a silent sound inside it, which older
+  iPads need. A controller button does not count, on any device. (3) After a call, a lock or a
+  switch to another app an iPad leaves the sound "interrupted": the next tap, or coming back to the
+  page, now wakes it (before, only "suspended" was handled).
+- **A notice while the sound is held back**: "TAP THE SCREEN FOR SOUND" (or "CLICK OR PRESS A KEY
+  FOR SOUND") at the top of the screen, gone as soon as the sound runs. If there is no notice and
+  no sound, the sound is running and being muted outside the game.
+- **The menus use PALAX's sounds**: its soft tick as the highlight moves or steps back and its
+  three-bell chime (1319, 1976 and 2637 Hz) on a choice, from the same recipes
+  (`src/audio/chimes.ts`, `src/audio/palaxdsp.ts`), in both sound sets. They play quieter than in
+  PALAX to sit with this game's effects (`CHIME_LEVEL`). Not listened to.
+- If the microphone effect cannot be built on a device, the Host now speaks without it instead of
+  the whole sound engine failing.
+- New check `scripts/sound-start.mjs` (9): the notice, the wake-up, and both iPad measures with the
+  iPad's audio session faked in Chromium. `scripts/audio-check.mjs` has 3 more (20).
+- GitHub: the project is at github.com/phil526/dead-air and plays at phil526.github.io/dead-air.
+
 ## 0.13 (28 Nov 2026)
 
 Four requests from Philip in a quarter of an hour: the intro animation in the style of the 2D

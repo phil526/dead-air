@@ -5,10 +5,23 @@
 // the old sounds in the options (useRecorded).
 import type { GameEvent } from '../sim/types';
 import { LEVEL, LOOP, SAMPLES, TAKES, decodeSample, leadIn } from './samples';
+import { CHIME_LEVEL, CHIME_RATE, menuChime, menuTick } from './chimes';
 
 export type MusicMode = 'none' | 'menu' | 'show' | 'boss' | 'break';
 
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
+
+/** A quarter of a second of silence as a WAV file, for the looping <audio> that keeps older iPads' sound on. */
+function silentWav(): string {
+  const n = 2000, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+  const put = (at: number, text: string) => { for (let i = 0; i < text.length; i++) b[at + i] = text.charCodeAt(i); };
+  put(0, 'RIFF'); v.setUint32(4, 36 + n, true); put(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); put(36, 'data'); v.setUint32(40, n, true);
+  b.fill(128, 44);
+  let text = '';
+  for (let i = 0; i < b.length; i++) text += String.fromCharCode(b[i]);
+  return 'data:audio/wav;base64,' + btoa(text);
+}
 
 /** The shortest time, in milliseconds, between two plays of the same sound. */
 const GAP: Record<string, number> = { energy: 45, rifle: 45, showgun: 60, launcher: 80, buzzsaw: 70, reload: 150, reloaded: 150, warn: 220, thud: 90, hit: 35, pop: 30, explosion: 60, enemyShoot: 70, cash: 50, dash: 80, zap: 120, flame: 200, saw: 150, move: 40, babble: 60 };
@@ -74,8 +87,12 @@ export class GameAudio {
   /** For tests: the lines he has spoken, oldest first ("vo_win_2"). */
   spoken: string[] = [];
 
-  /** Must be called from a user gesture (browsers block audio until then). */
+  /**
+   * Must be called from a user gesture (browsers block audio until then). Safe to call on every
+   * tap, click and key: after the first time it only wakes the sound up if something put it to sleep.
+   */
   unlock() {
+    this.playbackSession();
     if (!this.ctx) {
       const AC = window.AudioContext || (window as any).webkitAudioContext;
       if (!AC) return;
@@ -91,13 +108,17 @@ export class GameAudio {
       // the music runs through `duck`, which dips while the Host is talking
       this.duck = ctx.createGain(); this.duck.connect(this.master);
       this.musicBus = ctx.createGain(); this.musicBus.connect(this.duck);
-      this.voiceBus = this.micChain(ctx);
+      try { this.voiceBus = this.micChain(ctx); }
+      catch (err) { console.warn('The microphone effect could not be built; the Host speaks without it.', err); this.voiceBus = ctx.createGain(); this.voiceBus.connect(this.master); }
       this.applyVolumes();
       const len = ctx.sampleRate * 2;
       this.noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
       const d = this.noiseBuf.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       this.timer = window.setInterval(() => this.schedule(), 40);
+      // the menu tick and chime are worked out here, at once, so the first menu press already has them
+      try { this.chimes = { tick: this.toBuffer(ctx, menuTick()), chime: this.toBuffer(ctx, menuChime()) }; }
+      catch (err) { console.warn('The menu chime could not be built; the old blips stay.', err); }
       // effects are short: decode them all now. Music is decoded when it is first wanted.
       // The Host's lines are decoded a little later, a few at a time, so the first seconds stay smooth.
       const lines = Object.keys(SAMPLES).filter(n => n.startsWith('vo_'));
@@ -105,7 +126,64 @@ export class GameAudio {
       this.decode('vo_intro'); this.decode('vo_round');
       lines.forEach((name, i) => window.setTimeout(() => this.decode(name), 600 + i * 120));
     }
-    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    const ctx = this.ctx;
+    // iPad and iPhone: the sound can be asleep ("suspended") or cut off by the system ("interrupted",
+    // after a call, a lock or a switch to another app). Either way a tap may wake it.
+    if (ctx.state !== 'running') {
+      ctx.resume().catch(() => {});
+      // older iPads only let sound through once something has been started inside the tap itself
+      try { const b = ctx.createBufferSource(); b.buffer = ctx.createBuffer(1, 1, ctx.sampleRate); b.connect(ctx.destination); b.start(0); } catch { /* nothing to do */ }
+    }
+  }
+
+  /** What the sound engine is doing: 'none' before the first tap, then 'running', 'suspended' or 'interrupted'. */
+  get state(): string { return this.ctx ? this.ctx.state : 'none'; }
+
+  /** True when the player should hear the game but cannot yet: the browser is still waiting for a tap, click or key. */
+  get blocked(): boolean { return !this.ctx || this.ctx.state !== 'running'; }
+
+  private sessionSet = false;
+  private keepAwake: HTMLAudioElement | null = null;
+  /**
+   * iPad and iPhone play a web page's game sound as "ambient": the silent switch (Silent Mode in
+   * Control Centre) mutes it. Asking for a "playback" session makes it behave like a video's sound.
+   * Where the browser cannot be asked (before iOS 16.4), a silent looping <audio> does the same.
+   */
+  private playbackSession() {
+    const session = (navigator as any).audioSession;
+    if (session) {
+      if (!this.sessionSet) { try { session.type = 'playback'; this.sessionSet = true; } catch { /* leave it as it is */ } }
+      return;
+    }
+    const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!apple) return;
+    try {
+      if (!this.keepAwake) {
+        const a = document.createElement('audio');
+        a.setAttribute('playsinline', ''); a.loop = true; a.preload = 'auto';
+        a.src = silentWav();
+        this.keepAwake = a;
+        document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); });
+      }
+      if (this.keepAwake.paused && !document.hidden) this.keepAwake.play().catch(() => {});
+    } catch { /* a published page may not allow it: the sound then follows the silent switch */ }
+  }
+
+  private chimes: { tick: AudioBuffer; chime: AudioBuffer } | null = null;
+  private toBuffer(ctx: AudioContext, data: Float32Array): AudioBuffer {
+    const b = ctx.createBuffer(1, data.length, CHIME_RATE);
+    b.getChannelData(0).set(data);
+    return b;
+  }
+  /** The menu sounds shared with PALAX: 'tick' as the highlight moves, 'chime' on a choice. */
+  private chimePlay(which: 'tick' | 'chime'): boolean {
+    const ctx = this.ctx;
+    if (!ctx || !this.chimes) return false;
+    const src = ctx.createBufferSource(); src.buffer = this.chimes[which];
+    const g = ctx.createGain(); g.gain.value = CHIME_LEVEL[which];
+    src.connect(g); g.connect(this.sfxBus); src.start();
+    this.plays['menu_' + which] = (this.plays['menu_' + which] || 0) + 1;
+    return true;
   }
 
   applyVolumes() {
@@ -325,6 +403,9 @@ export class GameAudio {
     if (!this.ctx || this.ctx.state !== 'running') return;
     const gap = GAP[name];
     if (gap && !this.ok(name, gap)) return;
+    // the menus use PALAX's sounds in both sound sets: a tick as the highlight moves or steps back, a three-bell chime on a choice
+    if ((name === 'move' || name === 'back') && this.chimePlay('tick')) return;
+    if (name === 'select' && this.chimePlay('chime')) return;
     const r = 0.92 + Math.random() * 0.16;
     if (this.sample(name, VARIED.has(name) ? r : 1)) {
       if (name === 'hurt') this.crowd('ooh');
@@ -363,6 +444,7 @@ export class GameAudio {
       case 'slam': this.noise(0.7, 0.6, 'lowpass', 700, 50); this.tone(70, 0.6, 'sine', 0.6, 26); break;
       case 'up': this.tone(660, 0.1, 'square', 0.06, 990); break;
       case 'down': this.tone(440, 0.16, 'square', 0.05, 260); break;
+      // only reached if the tick and chime could not be built
       case 'move': this.tone(700, 0.04, 'square', 0.05); break;
       case 'select': this.tone(880, 0.06, 'square', 0.07); this.tone(1320, 0.1, 'square', 0.07, 0, 0.05); break;
       case 'back': this.tone(520, 0.08, 'square', 0.06, 360); break;

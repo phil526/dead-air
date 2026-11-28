@@ -39,6 +39,19 @@ app.innerHTML = `<canvas></canvas><div id="texts"></div><div id="touch"></div><d
   <div class="rotate">TURN YOUR DEVICE SIDEWAYS<br>TO GO ON AIR</div><div id="fade"></div>`;
 const canvas = app.querySelector('canvas')!;
 const touchLayer = app.querySelector('#touch') as HTMLElement;
+// A small notice while the browser is still holding the sound back (it needs a tap, a click or a key;
+// a controller button does not count). It goes as soon as the sound is running.
+const soundNote = document.createElement('div');
+soundNote.className = 'soundnote';
+app.appendChild(soundNote);
+let soundHeld = 0;
+function soundNotice() {
+  const wanted = settings.sfx > 0 || settings.music > 0;
+  if (!wanted || !audio.blocked) soundHeld = 0; else if (!soundHeld) soundHeld = performance.now();
+  const show = soundHeld > 0 && performance.now() - soundHeld > 1200;
+  if (show) soundNote.textContent = audio.state === 'interrupted' ? 'SOUND PAUSED: TAP TO BRING IT BACK' : matchMedia('(pointer: coarse)').matches ? 'TAP THE SCREEN FOR SOUND' : 'CLICK OR PRESS A KEY FOR SOUND';
+  soundNote.classList.toggle('on', show);
+}
 
 const settings = loadSettings();
 const audio = new GameAudio();
@@ -208,6 +221,7 @@ function frame(now: number) {
   if (dt > 0.1) dt = 0.1;
   if (dt <= 0) return;
   clock += dt;
+  soundNotice();
   const menu = input.takeMenu();
   let simDt = dt;
 
@@ -285,7 +299,11 @@ function frame(now: number) {
 window.addEventListener('resize', () => view.resize());
 window.addEventListener('orientationchange', () => setTimeout(() => view.resize(), 200));
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'playing') pause(); });
-for (const ev of ['pointerdown', 'keydown', 'touchend']) window.addEventListener(ev, () => audio.unlock(), { passive: true });
+// coming back to the page: an iPad may have cut the sound off while it was away
+document.addEventListener('visibilitychange', () => { if (!document.hidden && audio.ctx) audio.unlock(); });
+// Sound may only start inside a tap, click or key press, and each browser counts different events as one
+// (an iPad counts the end of a touch, not its start), so listen for all of them. A controller button is not one.
+for (const ev of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown']) window.addEventListener(ev, () => audio.unlock(), { passive: true, capture: true });
 window.addEventListener('gamepadconnected', () => { if (ui.screen === 'title') ui.show('title'); });
 window.addEventListener('gamepaddisconnected', () => { if (state === 'playing') pause(); });
 

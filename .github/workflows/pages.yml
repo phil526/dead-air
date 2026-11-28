@@ -1,9 +1,13 @@
-# Publishes the game to GitHub Pages on every push to main.
-# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Publishes the built game to GitHub Pages on every push to main.
+# Best setting: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# If the source is "Deploy from a branch" instead, GitHub also publishes the repository as it is,
+# whose index.html is the unbuilt development page (a blank screen). The `page_build` trigger
+# below runs this workflow again after each of those, so the built game is always what stays up.
 name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  page_build:
   workflow_dispatch:
 permissions:
   contents: read

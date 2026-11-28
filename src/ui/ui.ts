@@ -45,7 +45,7 @@ const DIFFS: Difficulty[] = ['easy', 'normal', 'hard'];
 const REWARD_ICON: Record<RewardId, string> = { speed: 'pk_speed', shield: 'pk_shield', life: 'pk_life', bonus: 'pk_star', power: 'pk_power' };
 const SEGMENTS = 12;
 const HEART = '<svg viewBox="0 0 16 15"><path d="M8 15S.5 10 .5 4.8C.5 2.2 2.5.5 4.600.5 6 .5 7.300 1.300 8 2.600 8.700 1.300 10 .5 11.400.5c2.100 0 4.100 1.700 4.100 4.300C15.500 10 8 15 8 15z"/></svg>';
-const VERSION = '0.13';
+const VERSION = '0.14';
 const img = (name: string, cls = '') => `<img class="${cls}" src="${ART[name] || ''}" alt="" draggable="false">`;
 /** Little line icons for the menu buttons, as on the approved menu sheet. */
 const ICON: Record<string, string> = {
