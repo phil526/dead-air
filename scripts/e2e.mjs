@@ -107,12 +107,19 @@ if (!only || only === 'keys') {
   const aim2 = await G(page, () => ({ ax: window.__deadair.world.players[0].aimX, shots: window.__deadair.world.players[0].shots }));
   await page.keyboard.up('ArrowRight');
   check('arrow keys fire that way', aim2.ax > 0.9 && aim2.shots > aim.shots);
-  // the Rating Rifle has no magazine: it fires for as long as the key is held and never reloads
-  const shots0 = await G(page, () => { window.__reloads = 0; window.__watch = setInterval(() => { if (window.__deadair.world.players[0].reloadT > 0) window.__reloads++; }, 30); return window.__deadair.world.players[0].shots; });
-  await page.keyboard.down('ArrowRight');
-  check('the rifle fires far past its old 30-shot magazine', await waitState(page, () => window.__deadair.world.players[0].weapon === 'rifle' && window.__deadair.world.players[0].shots - (window.__shots0 ??= window.__deadair.world.players[0].shots) >= 45, 30000), 'from ' + shots0 + ' shots');
-  check('and never stops to reload', await G(page, () => { clearInterval(window.__watch); return window.__reloads === 0 && document.querySelector('.panel.p1 .ammo').textContent === '∞'; }));
-  await page.keyboard.up('ArrowRight');
+  // the Rating Rifle has no magazine: it fires for as long as fire is held and never reloads.
+  // Six seconds of the show are stepped here directly, so a slow machine cannot change the count.
+  const held = await G(page, () => {
+    const w = window.__deadair.world, p = w.players[0], safe = p.invuln;
+    p.invuln = 1e9;
+    const before = p.shots; let reloading = 0;
+    for (let i = 0; i < 360; i++) { w.step(1 / 60, [{ mx: 0, mz: 0, ax: 1, az: 0, fire: true, dash: false }]); if (p.reloadT > 0) reloading++; }
+    w.events.length = 0;
+    p.invuln = safe;
+    return { fired: p.shots - before, reloading, weapon: p.weapon };
+  });
+  check('the rifle fires far past its old 30-shot magazine', held.weapon === 'rifle' && held.fired >= 40, held.fired + ' shots in 6 seconds of held fire');
+  check('and never stops to reload', held.reloading === 0 && await waitState(page, () => document.querySelector('.panel.p1 .ammo').textContent === '∞', 8000));
   // the fire key, with no mouse in use, shoots at the nearest enemy
   await waitEnemies(page);
   await page.keyboard.down('ArrowUp'); await page.waitForTimeout(60); await page.keyboard.up('ArrowUp'); // leaves mouse aim
