@@ -67,6 +67,12 @@ check(await A(() => window.__deadair.audio.duck.gain.value > 0.9), 'the music co
 check(await A(() => { const a = window.__deadair.audio; a.voiceOn = false; const r = a.say('win', 2); a.voiceOn = true; return r; }) === false, 'HOST VOICE off keeps him quiet');
 const guns = await A(() => { const a = window.__deadair.audio; a.plays = {}; a.last = {}; a.play('rifle'); a.play('energy'); a.crowd('win'); return a.report().played; });
 check(guns.rifle === 1 && guns.energy === 1 && guns.crowd_win === 1, 'the gunshot, the energy bolt and the round-win crowd play from recordings');
+// the menu sounds shared with PALAX: a tick as the highlight moves, a three-bell chime on a choice
+const menuSounds = await A(() => { const a = window.__deadair.audio; a.plays = {}; a.play('move'); a.play('select'); a.play('back'); return { played: a.report().played, tick: a.chimes.tick.duration, chime: a.chimes.chime.duration }; });
+check(menuSounds.played.menu_tick === 2 && menuSounds.played.menu_chime === 1, 'menus: moving and going back tick, choosing chimes');
+check(menuSounds.tick < 0.08 && menuSounds.chime > 0.9 && menuSounds.chime < 1.4, 'the tick is ' + menuSounds.tick.toFixed(3) + ' s and the chime rings for ' + menuSounds.chime.toFixed(2) + ' s');
+const oldSet = await A(() => { const a = window.__deadair.audio; a.useRecorded = false; a.plays = {}; a.play('select'); const n = a.report().played.menu_chime; a.useRecorded = true; return n; });
+check(oldSet === 1, 'the chime is the menu sound in both sound sets');
 console.log('errors:', errors.length ? errors.slice(0, 8) : 'none');
 await browser.close();
 process.exit(missing.length || errors.length || bad ? 1 : 0);

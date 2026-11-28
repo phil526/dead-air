@@ -275,3 +275,6 @@ img { -webkit-user-drag: none; }
   .tdash { bottom: 150px; } .caption { min-height: 3.9em; padding: 5px 8px; } .breakhead { margin-bottom: 5px; } .breakhead .tv.mini { display: none; }
   .small { margin-top: 6px; font-size: 10px; } .endtop .tv.big { width: min(30vw, 40vh); }
 }
+/* the notice shown while the browser is still holding the sound back */
+.soundnote { position: absolute; left: 50%; top: max(8px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 6; pointer-events: none; padding: .45em 1em; font-family: var(--font); font-weight: 900; font-size: clamp(10px, 1.3vw, 15px); letter-spacing: .04em; white-space: nowrap; color: var(--ink); background: var(--gold); border-radius: 2em; box-shadow: 0 3px 0 rgba(0,0,0,.5); opacity: 0; transition: opacity .25s; }
+.soundnote.on { opacity: 1; }

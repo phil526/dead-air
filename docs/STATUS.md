@@ -1,6 +1,8 @@
 # Status
 
-## Prototype 0.13 (28 Nov 2026): the Host's welcome is a 2D motion clip, guns fire bullets with energy as an upgrade, and the Host has a voice
+## Prototype 0.14 (28 Nov 2026): sound start-up reworked for the iPad, and PALAX's tick and chime in the menus
+
+0.13 (same day): the Host's welcome is a 2D motion clip, guns fire bullets with energy as an upgrade, and the Host has a voice.
 
 Milestones are the five in `docs/brief/START_HERE_CLAUDE.md`. `docs/brief/READ_FIRST_V2.md` came
 with the V2 pack and sets the rule followed here: the original sheets decide every design, and
@@ -92,7 +94,8 @@ a fallback and show for a moment while the models are read.
   for one timed check to need a longer wait. If it is slow:
   OPTIONS > GRAPHICS Low drops shadows, reflections and glow; the staff models can be simplified.
 - **Likeness to the art.** Every Blender model was compared with the sheets by Claude only.
-- **Feel.** No person has reported on 0.4 to 0.13. Balance comes from scripted contestants.
+- **Sound on iPad.** Philip reported no sound on his iPad with 0.13. 0.14 covers the three likely causes (Silent Mode, the kind of tap that may start sound, sound left "interrupted") and shows a notice while sound is held back, but no iPad was available to test on: his next try is the test.
+- **Feel.** No person has reported on 0.4 to 0.14. Balance comes from scripted contestants.
 - **Sound.** Nobody has heard the recordings, Claude included: a script cannot listen. They were picked and cut from measurements and spectrogram pictures, which show that a sound is there, when it starts and how loud it is, not whether it is any good. The Showgun's and the staff's shots are made from other recordings, and the two menu blips are still synthesised (`docs/AUDIO.md`). How the loops sound at the join, and whether the levels suit a real pair of speakers, are for Philip's ears.
 - **The Host's welcome clip.** Claude compared sixteen stills of it with the approved picture (same drawing style, same character) and looked at four pictures of the menu. No person has watched it move.
 - **The Host's voice.** Nobody has heard it in the game. Philip chose Sterling from four audition clips; the 48 lines, the acting, the echo and reverb and how often he talks were set from measurements and counts. The script is Claude's placeholder.
@@ -157,3 +160,4 @@ Thirteen, each with the choice made, in `docs/ASSET_MANIFEST.md`. The ones that 
 - 0.11 (28 Nov): Philip asked for an animated presenter on the intro screen and for Higgsfield sound. Host skeleton and welcome routine; recorded-sound playback ready.
 - 0.12 (28 Nov): Philip approved about 60 credits (stop at 100). Four pieces of music and forty effects generated, cut, levelled and built in; about 66 credits spent.
 - 0.13 (28 Nov): Philip asked for the intro animation as a 2D motion video in the picture's style, bullets for the default gun with energy as an upgrade, a voice for the Host with a crowd when a round is won, and a little reverb and delay on it. Approved 60 and 50 credits; about 4 and 24 spent. Voice chosen by Philip: Sterling.
+- 0.14 (28 Nov): Philip reported no sound on the iPad version and asked for the menu chime of his other games. Sound start-up reworked for iPad (untested on one), a notice while sound is held back, PALAX's tick and chime in the menus. The project went onto GitHub (phil526/dead-air) with a Pages play link.

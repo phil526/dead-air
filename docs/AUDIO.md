@@ -86,8 +86,14 @@ Effects (cut = the part of the download that is used; level = how loud the game 
 
 ## What is not a plain recording
 
-- **`select` and `back`** (menu confirm and back) have no recording: both takes of each were silent
-  or two faint clicks. The game keeps its synthesised blips for them.
+- **`move`, `select` and `back`** (the menus) have no recording: both takes of `select` and `back`
+  were silent or two faint clicks. Since 0.14 the menus use the sounds of PALAX First Flight, at
+  Philip's request: its tick for moving and going back, its three-bell chime for a choice. They are
+  worked out in the game from PALAX's own recipes (`src/audio/chimes.ts`; the toolkit
+  `src/audio/palaxdsp.ts` is PALAX's `src/audio/dsp.ts` unchanged) and play in both sound sets.
+  `CHIME_LEVEL` sets how loud: 0.28 and 0.25, against PALAX's 0.5 and 0.55, because this game's
+  effects are mixed quieter (the chime's loudest tenth of a second is about -27 dB, a pick-up
+  sound's about -28 to -33 dB).
 - **`showgun`**: three takes of a shotgun blast came back near-silent. The Showgun's shot is made
   from the recorded explosion, played 1.6 times faster and cut to a third of a second.
 - **`enemyShoot`**: both takes failed (a faint rustle, then two seconds of steady noise). The staff's
@@ -199,3 +205,22 @@ What measurements cannot say: whether a sound is pleasant, funny, or right for t
 - The page is 14.1 MB (0.13: the voice adds 1.2 MB, the round-win crowd and gunshot 0.1, the Host's
   welcome clip 1.6), 8.4 MB compressed. The published page's limit is 16 MB.
 - Licence: generated on Philip's Higgsfield account. Check Higgsfield's terms before selling the game.
+
+## Starting the sound, and the iPad (0.14)
+
+A browser only lets a page make sound after a tap, a click or a key press. `GameAudio.unlock()`
+is called on every one of them (`src/main.ts`), and:
+
+- builds the sound engine on the first, and wakes it on any later one if it is not running
+  ("suspended", or on an iPad "interrupted" after a call, a lock or another app);
+- starts a one-sample silent sound inside the tap, which older iPads need before anything is heard;
+- asks an iPad or iPhone for a "playback" audio session (`navigator.audioSession`, iOS 16.4 and
+  later). Without it a web game's sound is "ambient" and Silent Mode mutes it. Where the setting
+  does not exist, a silent looping `<audio>` clip (a quarter of a second, made in code) has the
+  same effect; a page that forbids it just follows the silent switch.
+
+While the sound is wanted and not running, the game shows a notice at the top of the screen
+(`.soundnote`). A controller button is not a tap: a player who starts with a controller alone
+sees the notice until they touch the screen or a key. `scripts/sound-start.mjs` checks all of
+this in Chromium with the iPad's session faked. **No iPad was available: the fix is untested on
+the device it is for.**

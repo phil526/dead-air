@@ -6,7 +6,7 @@ in STUDIO 13, pick a sponsor in each commercial break, and then face the Host.
 
 **Play it:** https://phil526.github.io/dead-air/ (published from `main` by `.github/workflows/pages.yml`).
 
-**Status: prototype 0.13 (28 Nov 2026).** Channel 01, Studio 13 is playable from the main
+**Status: prototype 0.14 (28 Nov 2026).** Channel 01, Studio 13 is playable from the main
 menu to the results screen, laid out from the approved art pack and its Production V2
 supplement. The menus, HUD and 2D pictures come from the approved sheets and clean exports.
 Every model is built in Blender: the two contestants, the five staff, the Host and his desk,
