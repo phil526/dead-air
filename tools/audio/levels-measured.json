@@ -1,0 +1,215 @@
+{
+ "about": "Measured by scripts/audio-levels.mjs on the 0.12 build: the loudest 46 ms of each effect at full effects volume, and eight seconds of each piece of music at the default music volume, as the recording and as the old synthesised version (linear, 1 = full scale).",
+ "effects": {
+  "babble": {
+   "recorded": 0.0312,
+   "synth": 0.0157
+  },
+  "bigpop": {
+   "recorded": 0.1795,
+   "synth": 0.1285
+  },
+  "boss": {
+   "recorded": 0.1431,
+   "synth": 0.1005
+  },
+  "buzzsaw": {
+   "recorded": 0.05,
+   "synth": 0.0147
+  },
+  "cash": {
+   "recorded": 0.0361,
+   "synth": 0.0255
+  },
+  "countdown": {
+   "recorded": 0.0477,
+   "synth": 0.0338
+  },
+  "crowd_applause": {
+   "recorded": 0.0445,
+   "synth": 0.0131
+  },
+  "crowd_cheer": {
+   "recorded": 0.0575,
+   "synth": 0.0314
+  },
+  "crowd_ooh": {
+   "recorded": 0.0398,
+   "synth": 0.0126
+  },
+  "crowd_roar": {
+   "recorded": 0.0814,
+   "synth": 0.0444
+  },
+  "dash": {
+   "recorded": 0.031,
+   "synth": 0.0081
+  },
+  "die": {
+   "recorded": 0.1263,
+   "synth": 0.0896
+  },
+  "down": {
+   "recorded": 0.0347,
+   "synth": 0.0246
+  },
+  "enemyShoot": {
+   "recorded": 0.0351,
+   "synth": 0.0233
+  },
+  "explosion": {
+   "recorded": 0.3376,
+   "synth": 0.2438
+  },
+  "fanfare": {
+   "recorded": 0.0672,
+   "synth": 0.0479
+  },
+  "flame": {
+   "recorded": 0.0397,
+   "synth": 0.0223
+  },
+  "gameover": {
+   "recorded": 0.0652,
+   "synth": 0.0459
+  },
+  "hit": {
+   "recorded": 0.0242,
+   "synth": 0.014
+  },
+  "hurt": {
+   "recorded": 0.1047,
+   "synth": 0.0726
+  },
+  "jingle": {
+   "recorded": 0.0589,
+   "synth": 0.0415
+  },
+  "launcher": {
+   "recorded": 0.1335,
+   "synth": 0.0934
+  },
+  "move": {
+   "recorded": 0.0246,
+   "synth": 0.0138
+  },
+  "pop": {
+   "recorded": 0.0812,
+   "synth": 0.0568
+  },
+  "power": {
+   "recorded": 0.0781,
+   "synth": 0.055
+  },
+  "prize": {
+   "recorded": 0.0554,
+   "synth": 0.0391
+  },
+  "ratingBeam": {
+   "recorded": 0.0997,
+   "synth": 0.0702
+  },
+  "reload": {
+   "recorded": 0.0324,
+   "synth": 0.0209
+  },
+  "reloaded": {
+   "recorded": 0.0336,
+   "synth": 0.0162
+  },
+  "respawn": {
+   "recorded": 0.0906,
+   "synth": 0.0636
+  },
+  "rifle": {
+   "recorded": 0.0465,
+   "synth": 0.0325
+  },
+  "saw": {
+   "recorded": 0.0317,
+   "synth": 0.0095
+  },
+  "shieldHit": {
+   "recorded": 0.1077,
+   "synth": 0.0754
+  },
+  "showgun": {
+   "recorded": 0.0799,
+   "synth": 0.0461
+  },
+  "slam": {
+   "recorded": 0.3576,
+   "synth": 0.3332
+  },
+  "thud": {
+   "recorded": 0.2689,
+   "synth": 0.1903
+  },
+  "tvOn": {
+   "recorded": 0.1648,
+   "synth": 0.1332
+  },
+  "up": {
+   "recorded": 0.0337,
+   "synth": 0.0239
+  },
+  "warn": {
+   "recorded": 0.0514,
+   "synth": 0.0228
+  },
+  "zap": {
+   "recorded": 0.0607,
+   "synth": 0.0426
+  },
+  "select": {
+   "recorded": 0.0274,
+   "synth": 0.0274
+  },
+  "back": {
+   "recorded": 0.0218,
+   "synth": 0.0218
+  }
+ },
+ "music": {
+  "menu": {
+   "recorded": {
+    "rms": 0.027234822027217373,
+    "peak": 0.1512649953365326
+   },
+   "synth": {
+    "rms": 0.016771418027787092,
+    "peak": 0.2342112809419632
+   }
+  },
+  "show": {
+   "recorded": {
+    "rms": 0.025597330141301184,
+    "peak": 0.13675881922245026
+   },
+   "synth": {
+    "rms": 0.023891536535496468,
+    "peak": 0.32340580224990845
+   }
+  },
+  "boss": {
+   "recorded": {
+    "rms": 0.019996478219494764,
+    "peak": 0.13835054636001587
+   },
+   "synth": {
+    "rms": 0.031146156980076,
+    "peak": 0.3681284487247467
+   }
+  },
+  "break": {
+   "recorded": {
+    "rms": 0.027721666874490673,
+    "peak": 0.1282600611448288
+   },
+   "synth": {
+    "rms": 0.013372806754259062,
+    "peak": 0.15949223935604095
+   }
+  }
+ }
+}

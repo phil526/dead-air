@@ -1,0 +1,537 @@
+{
+ "babble": {
+  "seconds": 0.16,
+  "level": 0.1,
+  "bytes": 2866
+ },
+ "babble_2": {
+  "seconds": 0.15,
+  "level": 0.081,
+  "bytes": 2552
+ },
+ "bigpop": {
+  "seconds": 0.38,
+  "level": 0.991,
+  "bytes": 5374
+ },
+ "boss": {
+  "seconds": 3.0,
+  "level": 0.259,
+  "bytes": 36720
+ },
+ "buzzsaw": {
+  "seconds": 0.32,
+  "level": 0.261,
+  "bytes": 4747
+ },
+ "cash": {
+  "seconds": 0.585,
+  "level": 0.29,
+  "bytes": 7881
+ },
+ "countdown": {
+  "seconds": 0.32,
+  "level": 0.234,
+  "bytes": 4747
+ },
+ "crowd_applause": {
+  "seconds": 4.0,
+  "level": 0.163,
+  "bytes": 48946
+ },
+ "crowd_cheer": {
+  "seconds": 2.5,
+  "level": 0.214,
+  "bytes": 30765
+ },
+ "crowd_ooh": {
+  "seconds": 2.0,
+  "level": 0.138,
+  "bytes": 24809
+ },
+ "crowd_roar": {
+  "seconds": 1.4,
+  "level": 0.283,
+  "bytes": 17599
+ },
+ "crowd_win": {
+  "seconds": 3.8,
+  "level": 0.528,
+  "bytes": 46438
+ },
+ "dash": {
+  "seconds": 0.24,
+  "level": 0.092,
+  "bytes": 3806
+ },
+ "die": {
+  "seconds": 0.98,
+  "level": 0.202,
+  "bytes": 12583
+ },
+ "down": {
+  "seconds": 0.2,
+  "level": 0.175,
+  "bytes": 3179
+ },
+ "enemyShoot": {
+  "seconds": 0.325,
+  "level": 0.173,
+  "bytes": 4747
+ },
+ "energy": {
+  "seconds": 0.225,
+  "level": 0.24,
+  "bytes": 3493
+ },
+ "explosion": {
+  "seconds": 1.135,
+  "level": 0.756,
+  "bytes": 14464
+ },
+ "fanfare": {
+  "seconds": 3.0,
+  "level": 0.164,
+  "bytes": 36720
+ },
+ "flame": {
+  "seconds": 1.7,
+  "level": 0.093,
+  "bytes": 21360
+ },
+ "gameover": {
+  "seconds": 3.0,
+  "level": 0.193,
+  "bytes": 36720
+ },
+ "hit": {
+  "seconds": 0.075,
+  "level": 0.259,
+  "bytes": 1612
+ },
+ "hurt": {
+  "seconds": 0.48,
+  "level": 0.519,
+  "bytes": 6627
+ },
+ "jingle": {
+  "seconds": 1.8,
+  "level": 0.191,
+  "bytes": 22301
+ },
+ "launcher": {
+  "seconds": 1.0,
+  "level": 0.358,
+  "bytes": 12897
+ },
+ "move": {
+  "seconds": 0.045,
+  "level": 0.198,
+  "bytes": 1298
+ },
+ "music_boss": {
+  "seconds": 84.702,
+  "loop": 83.2016,
+  "level": 0.5,
+  "bytes": 1186787,
+  "rms": -16.0,
+  "peak": -0.6
+ },
+ "music_break": {
+  "seconds": 26.613,
+  "loop": 25.713,
+  "level": 0.5,
+  "bytes": 373438,
+  "rms": -16.1,
+  "peak": -2.5
+ },
+ "music_menu": {
+  "seconds": 56.986,
+  "loop": 55.386,
+  "level": 0.5,
+  "bytes": 798764,
+  "rms": -16.1,
+  "peak": -1.2
+ },
+ "music_show": {
+  "seconds": 117.268,
+  "loop": 116.368,
+  "level": 0.5,
+  "bytes": 1642833,
+  "rms": -16.0,
+  "peak": -1.9
+ },
+ "pop": {
+  "seconds": 0.2,
+  "level": 0.38,
+  "bytes": 3179
+ },
+ "power": {
+  "seconds": 0.96,
+  "level": 0.213,
+  "bytes": 12270
+ },
+ "prize": {
+  "seconds": 2.0,
+  "level": 0.143,
+  "bytes": 24809
+ },
+ "ratingBeam": {
+  "seconds": 1.28,
+  "level": 0.304,
+  "bytes": 16031
+ },
+ "reload": {
+  "seconds": 0.36,
+  "level": 0.238,
+  "bytes": 5060
+ },
+ "reloaded": {
+  "seconds": 0.105,
+  "level": 0.423,
+  "bytes": 2239
+ },
+ "respawn": {
+  "seconds": 1.0,
+  "level": 0.339,
+  "bytes": 12897
+ },
+ "rifle": {
+  "seconds": 0.143,
+  "level": 0.135,
+  "bytes": 2552
+ },
+ "saw": {
+  "seconds": 1.6,
+  "level": 0.125,
+  "bytes": 20107
+ },
+ "shieldHit": {
+  "seconds": 0.55,
+  "level": 0.374,
+  "bytes": 7568
+ },
+ "showgun": {
+  "seconds": 0.341,
+  "level": 0.2,
+  "bytes": 5060
+ },
+ "slam": {
+  "seconds": 1.59,
+  "level": 0.748,
+  "bytes": 19793
+ },
+ "thud": {
+  "seconds": 0.505,
+  "level": 0.83,
+  "bytes": 6941
+ },
+ "tvOn": {
+  "seconds": 0.51,
+  "level": 1.6,
+  "bytes": 6941
+ },
+ "up": {
+  "seconds": 0.24,
+  "level": 0.069,
+  "bytes": 3806
+ },
+ "vo_boss_1": {
+  "seconds": 3.455,
+  "level": 0.509,
+  "bytes": 28256,
+  "line": "boss_1"
+ },
+ "vo_boss_2": {
+  "seconds": 3.398,
+  "level": 0.534,
+  "bytes": 27838,
+  "line": "boss_2"
+ },
+ "vo_break_1": {
+  "seconds": 3.331,
+  "level": 0.407,
+  "bytes": 27211,
+  "line": "break_1"
+ },
+ "vo_break_2": {
+  "seconds": 1.693,
+  "level": 0.521,
+  "bytes": 14045,
+  "line": "break_2"
+ },
+ "vo_combo_1": {
+  "seconds": 2.606,
+  "level": 0.512,
+  "bytes": 21359,
+  "line": "combo_1"
+ },
+ "vo_combo_2": {
+  "seconds": 1.783,
+  "level": 0.463,
+  "bytes": 14881,
+  "line": "combo_2"
+ },
+ "vo_combo_3": {
+  "seconds": 2.265,
+  "level": 0.481,
+  "bytes": 18643,
+  "line": "combo_3"
+ },
+ "vo_combo_4": {
+  "seconds": 2.375,
+  "level": 0.516,
+  "bytes": 19479,
+  "line": "combo_4"
+ },
+ "vo_combo_5": {
+  "seconds": 1.681,
+  "level": 0.576,
+  "bytes": 14045,
+  "line": "combo_5"
+ },
+ "vo_defeat_1": {
+  "seconds": 3.194,
+  "level": 0.5,
+  "bytes": 26166,
+  "line": "defeat_1"
+ },
+ "vo_die_1": {
+  "seconds": 1.428,
+  "level": 0.546,
+  "bytes": 11955,
+  "line": "die_1"
+ },
+ "vo_die_2": {
+  "seconds": 3.224,
+  "level": 0.407,
+  "bytes": 26375,
+  "line": "die_2"
+ },
+ "vo_die_3": {
+  "seconds": 3.165,
+  "level": 0.447,
+  "bytes": 25957,
+  "line": "die_3"
+ },
+ "vo_down_1": {
+  "seconds": 2.706,
+  "level": 0.526,
+  "bytes": 22195,
+  "line": "down_1"
+ },
+ "vo_down_2": {
+  "seconds": 3.436,
+  "level": 0.475,
+  "bytes": 28047,
+  "line": "down_2"
+ },
+ "vo_down_3": {
+  "seconds": 1.932,
+  "level": 0.494,
+  "bytes": 15926,
+  "line": "down_3"
+ },
+ "vo_energy_1": {
+  "seconds": 1.92,
+  "level": 0.533,
+  "bytes": 15926,
+  "line": "energy_1"
+ },
+ "vo_hazard_1": {
+  "seconds": 1.242,
+  "level": 0.528,
+  "bytes": 10493,
+  "line": "hazard_1"
+ },
+ "vo_hazard_2": {
+  "seconds": 2.692,
+  "level": 0.458,
+  "bytes": 22195,
+  "line": "hazard_2"
+ },
+ "vo_hit_1": {
+  "seconds": 3.124,
+  "level": 0.372,
+  "bytes": 25539,
+  "line": "hit_1"
+ },
+ "vo_hit_2": {
+  "seconds": 2.226,
+  "level": 0.499,
+  "bytes": 18434,
+  "line": "hit_2"
+ },
+ "vo_hit_3": {
+  "seconds": 1.465,
+  "level": 0.557,
+  "bytes": 12373,
+  "line": "hit_3"
+ },
+ "vo_hit_4": {
+  "seconds": 3.789,
+  "level": 0.412,
+  "bytes": 30973,
+  "line": "laugh_1"
+ },
+ "vo_intro_1": {
+  "seconds": 3.561,
+  "level": 0.466,
+  "bytes": 29092,
+  "line": "intro_1"
+ },
+ "vo_intro_2": {
+  "seconds": 4.198,
+  "level": 0.541,
+  "bytes": 34107,
+  "line": "intro_2"
+ },
+ "vo_intro_3": {
+  "seconds": 2.767,
+  "level": 0.504,
+  "bytes": 22613,
+  "line": "intro_3"
+ },
+ "vo_over_1": {
+  "seconds": 2.272,
+  "level": 0.539,
+  "bytes": 18643,
+  "line": "over_1"
+ },
+ "vo_over_2": {
+  "seconds": 3.003,
+  "level": 0.565,
+  "bytes": 24494,
+  "line": "over_2"
+ },
+ "vo_power_1": {
+  "seconds": 2.318,
+  "level": 0.514,
+  "bytes": 19061,
+  "line": "power_1"
+ },
+ "vo_prize_1": {
+  "seconds": 2.086,
+  "level": 0.486,
+  "bytes": 17180,
+  "line": "prize_1"
+ },
+ "vo_prize_2": {
+  "seconds": 1.918,
+  "level": 0.456,
+  "bytes": 15926,
+  "line": "prize_2"
+ },
+ "vo_round_1": {
+  "seconds": 1.681,
+  "level": 0.474,
+  "bytes": 14045,
+  "line": "round_1"
+ },
+ "vo_round_2": {
+  "seconds": 2.837,
+  "level": 0.466,
+  "bytes": 23240,
+  "line": "round_2"
+ },
+ "vo_round_3": {
+  "seconds": 2.687,
+  "level": 0.451,
+  "bytes": 21986,
+  "line": "round_3"
+ },
+ "vo_round_4": {
+  "seconds": 2.714,
+  "level": 0.476,
+  "bytes": 22195,
+  "line": "round_4"
+ },
+ "vo_round_5": {
+  "seconds": 1.468,
+  "level": 0.491,
+  "bytes": 12373,
+  "line": "round_5"
+ },
+ "vo_stage_1": {
+  "seconds": 1.287,
+  "level": 0.508,
+  "bytes": 10910,
+  "line": "stage_1"
+ },
+ "vo_stage_2": {
+  "seconds": 1.715,
+  "level": 0.515,
+  "bytes": 14254,
+  "line": "stage_2"
+ },
+ "vo_stage_3": {
+  "seconds": 1.97,
+  "level": 0.548,
+  "bytes": 16344,
+  "line": "stage_3"
+ },
+ "vo_toy_1": {
+  "seconds": 2.156,
+  "level": 0.521,
+  "bytes": 17807,
+  "line": "prize_3"
+ },
+ "vo_up_1": {
+  "seconds": 1.953,
+  "level": 0.43,
+  "bytes": 16135,
+  "line": "up_1"
+ },
+ "vo_up_2": {
+  "seconds": 2.161,
+  "level": 0.518,
+  "bytes": 17807,
+  "line": "up_2"
+ },
+ "vo_up_3": {
+  "seconds": 1.408,
+  "level": 0.479,
+  "bytes": 11746,
+  "line": "up_3"
+ },
+ "vo_victory_1": {
+  "seconds": 3.333,
+  "level": 0.544,
+  "bytes": 27211,
+  "line": "victory_1"
+ },
+ "vo_win_1": {
+  "seconds": 1.429,
+  "level": 0.58,
+  "bytes": 11955,
+  "line": "win_1"
+ },
+ "vo_win_2": {
+  "seconds": 2.985,
+  "level": 0.597,
+  "bytes": 24494,
+  "line": "win_2"
+ },
+ "vo_win_3": {
+  "seconds": 2.45,
+  "level": 0.467,
+  "bytes": 20106,
+  "line": "win_3"
+ },
+ "vo_win_4": {
+  "seconds": 2.641,
+  "level": 0.464,
+  "bytes": 21777,
+  "line": "win_4"
+ },
+ "warn": {
+  "seconds": 0.6,
+  "level": 0.124,
+  "bytes": 7881
+ },
+ "zap": {
+  "seconds": 0.64,
+  "level": 0.213,
+  "bytes": 8508
+ }
+}
