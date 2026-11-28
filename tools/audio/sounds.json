@@ -1,0 +1,315 @@
+{
+ "about": "Every sound asked of Higgsfield on 28 Nov 2026: the name the game plays it by, the length asked for in seconds, and the prompt. Effects: mirelo_text_to_audio. Music: elevenlabs_music_v2_5, instrumental. The results are in assets/audio/raw/ under the same names; 'retakes' are second and third tries of effects whose first take came back near-silent (raw/<file>.mp3). tools/audio/process.py says which take the game uses and how it is cut.",
+ "music": [
+  {
+   "name": "music_menu",
+   "seconds": 60,
+   "prompt": "Instrumental 1980s late-night TV game show theme for a title screen: slinky mid-tempo synth-funk at 104 BPM, slap bass, gated-reverb drums, bright brass synth stabs, glittering electric piano, glamorous and cheesy with a slightly sinister undertone, neon lights and velvet curtains. Steady groove from the first bar, no long intro, no fade out, loopable."
+  },
+  {
+   "name": "music_show",
+   "seconds": 120,
+   "prompt": "Instrumental high-energy 1980s arcade game show action music at 132 BPM: driving synthwave bassline, punchy gated drums, urgent brass synth hits, fast arpeggios, exciting and competitive, a televised contest with the crowd on its feet. Constant intensity from the first beat, no breakdown, no long intro, no fade out, seamless loop."
+  },
+  {
+   "name": "music_boss",
+   "seconds": 90,
+   "prompt": "Instrumental dark 1980s synth boss battle theme at 150 BPM: a glitzy game show theme twisted into a menacing minor-key showdown, aggressive synth bass, pounding gated drums, dramatic orchestra hits, blaring brass synths, tense and relentless. Full intensity from the first beat, no intro, no fade out, loopable."
+  },
+  {
+   "name": "music_break",
+   "seconds": 30,
+   "prompt": "Instrumental cheesy 1980s TV commercial break jingle at 112 BPM: bright major-key advert music, bouncy synth bass, glockenspiel and marimba melody, handclaps, cheerful shopping-channel mood, upbeat and silly. Starts immediately, no fade out, loopable."
+  }
+ ],
+ "effects": [
+  {
+   "name": "rifle",
+   "seconds": 1,
+   "prompt": "Single retro arcade laser rifle shot, short bright zap with a punchy click, dry, no echo"
+  },
+  {
+   "name": "showgun",
+   "seconds": 1,
+   "prompt": "Single chunky arcade shotgun blast, punchy boom with a short glittery sparkle, dry, no echo"
+  },
+  {
+   "name": "launcher",
+   "seconds": 2,
+   "prompt": "Rocket launcher firing once: deep thump, then the whoosh of the rocket leaving"
+  },
+  {
+   "name": "buzzsaw",
+   "seconds": 1,
+   "prompt": "A spinning saw blade fired from a cannon: sharp metallic zing and whirr, short"
+  },
+  {
+   "name": "reload",
+   "seconds": 1,
+   "prompt": "Weapon magazine ejected: plastic and metal click-clack, short and dry"
+  },
+  {
+   "name": "reloaded",
+   "seconds": 1,
+   "prompt": "Weapon magazine slammed in and cocked: satisfying double click, short and dry"
+  },
+  {
+   "name": "warn",
+   "seconds": 1,
+   "prompt": "Two short urgent electronic warning beeps from a studio alarm"
+  },
+  {
+   "name": "ratingBeam",
+   "seconds": 2,
+   "prompt": "Powerful energy beam charging and firing: rising electric hum into a sustained laser blast"
+  },
+  {
+   "name": "thud",
+   "seconds": 1,
+   "prompt": "Heavy equipment case dropping onto a hard studio floor: deep thud with a rattle"
+  },
+  {
+   "name": "hit",
+   "seconds": 1,
+   "prompt": "Small rubbery impact, a plastic toy hit by a pellet, one short thwack, dry"
+  },
+  {
+   "name": "pop",
+   "seconds": 1,
+   "prompt": "Cartoon pop: a toy bursting with one bright comedic pop, dry"
+  },
+  {
+   "name": "bigpop",
+   "seconds": 1,
+   "prompt": "Big cartoon burst: deep pop with a splat and a sprinkle of confetti"
+  },
+  {
+   "name": "explosion",
+   "seconds": 2,
+   "prompt": "Punchy arcade game explosion: boom with falling debris"
+  },
+  {
+   "name": "enemyShoot",
+   "seconds": 1,
+   "prompt": "Single low-pitched retro laser blaster shot, a short pew, dry"
+  },
+  {
+   "name": "cash",
+   "seconds": 1,
+   "prompt": "Cash register ka-ching: one coin and a bright bell, short"
+  },
+  {
+   "name": "prize",
+   "seconds": 2,
+   "prompt": "Game show prize win: rising glittery chime arpeggio ending on a bell ding"
+  },
+  {
+   "name": "power",
+   "seconds": 1,
+   "prompt": "Arcade power-up collected: bright rising synth sweep with sparkle"
+  },
+  {
+   "name": "hurt",
+   "seconds": 1,
+   "prompt": "Arcade player taking damage: dull electric thump with a short harsh buzz"
+  },
+  {
+   "name": "shieldHit",
+   "seconds": 1,
+   "prompt": "Energy shield absorbing a hit: glassy electric ping with a short hum"
+  },
+  {
+   "name": "die",
+   "seconds": 2,
+   "prompt": "Arcade player defeated: three falling sad retro synth notes"
+  },
+  {
+   "name": "respawn",
+   "seconds": 1,
+   "prompt": "Teleport arrival: rising shimmering whoosh with sparkle"
+  },
+  {
+   "name": "dash",
+   "seconds": 1,
+   "prompt": "Quick dodge: one fast air swish whoosh, dry"
+  },
+  {
+   "name": "zap",
+   "seconds": 1,
+   "prompt": "Electric floor trap discharging: crackling electricity buzz and zap"
+  },
+  {
+   "name": "flame",
+   "seconds": 2,
+   "prompt": "Flame jet burst: roaring gas flamethrower whoosh"
+  },
+  {
+   "name": "saw",
+   "seconds": 2,
+   "prompt": "Circular saw blade spinning along a metal track: grinding metallic whirr"
+  },
+  {
+   "name": "fanfare",
+   "seconds": 3,
+   "prompt": "Short 1980s TV game show brass fanfare announcing a new round: four bright rising trumpet notes and a cymbal crash"
+  },
+  {
+   "name": "jingle",
+   "seconds": 2,
+   "prompt": "Short happy TV game show sting: quick rising xylophone and synth arpeggio ending on a bright chord"
+  },
+  {
+   "name": "boss",
+   "seconds": 3,
+   "prompt": "Ominous brass and synth sting for a villain's entrance: four heavy descending notes, dark game show"
+  },
+  {
+   "name": "slam",
+   "seconds": 2,
+   "prompt": "Massive heavy slam on the floor: deep booming impact with sub bass and rumble"
+  },
+  {
+   "name": "up",
+   "seconds": 1,
+   "prompt": "One short positive rising arcade blip, score going up"
+  },
+  {
+   "name": "down",
+   "seconds": 1,
+   "prompt": "One short negative falling arcade blip, score going down"
+  },
+  {
+   "name": "move",
+   "seconds": 1,
+   "prompt": "One tiny soft menu tick, a single short click blip"
+  },
+  {
+   "name": "select",
+   "seconds": 1,
+   "prompt": "Menu confirm: one bright two-note rising synth blip"
+  },
+  {
+   "name": "back",
+   "seconds": 1,
+   "prompt": "Menu back: one soft falling synth blip"
+  },
+  {
+   "name": "countdown",
+   "seconds": 1,
+   "prompt": "One clean electronic countdown beep"
+  },
+  {
+   "name": "tvOn",
+   "seconds": 1,
+   "prompt": "Old CRT television switching on: static burst, high-pitched whine and a thunk"
+  },
+  {
+   "name": "babble",
+   "seconds": 1,
+   "prompt": "One very short cartoon voice blip: a single mumbled syllable from a smooth male TV presenter, comedic"
+  },
+  {
+   "name": "gameover",
+   "seconds": 3,
+   "prompt": "Game over: sad descending trombone wah-wah-wah ending on a low synth note, game show loser"
+  },
+  {
+   "name": "crowd_cheer",
+   "seconds": 3,
+   "prompt": "TV studio audience cheering and whooping briefly, indoor game show crowd"
+  },
+  {
+   "name": "crowd_ooh",
+   "seconds": 2,
+   "prompt": "TV studio audience gasping ooh in sympathy, game show crowd reaction"
+  },
+  {
+   "name": "crowd_applause",
+   "seconds": 4,
+   "prompt": "TV studio audience applause, enthusiastic clapping, indoor game show"
+  },
+  {
+   "name": "crowd_roar",
+   "seconds": 4,
+   "prompt": "Large TV studio audience erupting in a huge roar of cheers and applause, game show finale"
+  }
+ ],
+ "retakes": [
+  {
+   "file": "showgun-b",
+   "seconds": 2,
+   "prompt": "Pump-action shotgun firing one loud blast, close up, punchy gunshot",
+   "result": "near-silent, not used"
+  },
+  {
+   "file": "showgun-c",
+   "seconds": 2,
+   "prompt": "Loud gunshot. A shotgun fires once, a huge bang echoing",
+   "result": "near-silent, not used"
+  },
+  {
+   "file": "enemyShoot-b",
+   "seconds": 2,
+   "prompt": "Science fiction laser gun firing a single shot, pew, loud and clear",
+   "result": "two seconds of steady noise, not used"
+  },
+  {
+   "file": "thud-b",
+   "seconds": 2,
+   "prompt": "A heavy wooden crate dropped onto a concrete floor, one loud deep thud",
+   "result": "used (the bump at 0.86 s)"
+  },
+  {
+   "file": "select-b",
+   "seconds": 2,
+   "prompt": "Video game menu select sound, a bright electronic two-tone beep, loud and clear",
+   "result": "two faint clicks, not used"
+  },
+  {
+   "file": "back-b",
+   "seconds": 2,
+   "prompt": "Video game menu cancel sound, a low electronic falling beep, loud and clear",
+   "result": "silent, not used"
+  },
+  {
+   "file": "gameover-b",
+   "seconds": 3,
+   "prompt": "Sad trombone wah wah wah, comedic fail sound, loud and clear",
+   "result": "used"
+  },
+  {
+   "file": "fanfare-b",
+   "seconds": 3,
+   "prompt": "Trumpet fanfare, triumphant brass ta-da, loud and clear",
+   "result": "used"
+  },
+  {
+   "file": "crowd_cheer-b",
+   "seconds": 3,
+   "prompt": "A crowd cheering loudly and whooping in a theatre",
+   "result": "used"
+  },
+  {
+   "file": "hit-b",
+   "seconds": 2,
+   "prompt": "A hard punch impact, single thwack, loud and close",
+   "result": "faint, not used (the first take's first tick is)"
+  },
+  {
+   "file": "hurt-b",
+   "seconds": 2,
+   "prompt": "Electric shock zap hitting a person, harsh buzz and thump, loud",
+   "result": "used"
+  }
+ ],
+ "credits": {
+  "music_seconds": 300,
+  "music_credits": 43.6,
+  "effect_seconds": 66,
+  "effect_credits": 16.5,
+  "retake_seconds": 25,
+  "retake_credits": 6.25,
+  "total_credits": 66.35,
+  "note": "From the models' prices (ElevenLabs Music about 0.1453 a second, Mirelo 0.25 a second). Approved by Philip on 28 Nov 2026 with a stop at 100."
+ }
+}
