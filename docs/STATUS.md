@@ -1,6 +1,8 @@
 # Status
 
-## Prototype 0.14 (28 Nov 2026): sound start-up reworked for the iPad, and PALAX's tick and chime in the menus
+## Prototype 0.15 (28 Nov 2026): the Rating Rifle never reloads
+
+0.14 (same day): sound start-up reworked for the iPad (Philip confirmed it works), and PALAX's tick and chime in the menus.
 
 0.13 (same day): the Host's welcome is a 2D motion clip, guns fire bullets with energy as an upgrade, and the Host has a voice.
 
@@ -20,7 +22,7 @@ sheets 14 to 19 only supply views the originals lack.
 - [x] Independent movement and aiming, dodge, health and lives
 - [x] One contestant and two on one screen; keyboard and mouse, controllers, touch
 - [x] Five staff types through four doors, three escalating rounds
-- [x] Four weapons with magazines and reloads
+- [x] Four weapons; the three pick-ups have magazines and reloads, the Rating Rifle fires without end (0.15)
 - [x] Pick-ups: health, shield, speed, extra life, power-up, mystery crate, prizes
 - [x] Zap Panel, Saw Rail, Flame Jet with inactive, warning and active states
 - [x] Audience rating and multiplier, sponsor rewards, commercial breaks
@@ -80,6 +82,7 @@ a fallback and show for a moment while the models are read.
 | `scripts/voice-levels.mjs`: the Host's voice through his microphone chain against music and effects | 0.13: his loudest moments are 3 dB under an explosion and 14 dB over a rifle shot; his average is about 10 dB over the show music before it steps back 6 dB; the round-win crowd's loudest moment is 5 dB over the old roar and it lasts 3.4 seconds |
 | `scripts/audio-check.mjs` on 0.13 | All 95 recordings are in the build (65 names); effects decode on the first click, the Host's lines just after, music when wanted; OLD SYNTH plays no recording and RECORDED brings them back; the break music restarts exactly on its loop; the Host's voice: 11 checks (he opens the show, urgent lines cut in, lines that matter wait, small talk gives way, the music steps back and returns, HOST VOICE off silences him) |
 | 0.14 on its final build | `npm test` 32 of 32; browser checks 81 of 81 (keys 65, controllers 9, touch 7), no console errors; `scripts/audio-check.mjs` 20 of 20 (3 new: the menus tick and chime, in both sound sets); `scripts/sound-start.mjs` 9 of 9: the notice while sound is held back, one click or tap starts it, a key wakes it after it is put to sleep, an iPad is asked for a "playback" session, an older iPad gets the silent looping clip, a desktop gets neither. **Chromium with the iPad's audio session faked, not an iPad.** |
+| 0.15 on its final build | `npm test` 32 of 32 (the rifle test now holds fire for ten seconds: 75 shots, no reload); browser checks 81 of 81 (keys 65, controllers 9, touch 7), no console errors; `scripts/audio-check.mjs` 20 of 20. `scripts/sound-start.mjs` was not rerun: the sound start-up code is unchanged since 0.14. |
 | `scripts/audio-levels.mjs` on 0.12: every sound played as the recording and as the old synthesised one, the game's output measured | Effects land 3 dB above the old ones, or at a set floor where the old one was nearly inaudible. Music at the default volume: recorded -31 to -34 dB against synthesised -30 to -37 dB. Numbers in `tools/audio/levels-measured.json` |
 | `scripts/audio-play.mjs`: the scripted contestant plays a minute in real time with the sound on | Eighteen different recordings heard, the show music playing, the output never reached full scale (highest peak -3 dB), no errors |
 | The music loops | Tempo found in each piece matches the tempo asked for (104, 132, 150, 112); the beat before each loop point and at the start agree to about 15 ms |
@@ -95,7 +98,7 @@ a fallback and show for a moment while the models are read.
   for one timed check to need a longer wait. If it is slow:
   OPTIONS > GRAPHICS Low drops shadows, reflections and glow; the staff models can be simplified.
 - **Likeness to the art.** Every Blender model was compared with the sheets by Claude only.
-- **Sound on iPad.** Philip reported no sound on his iPad with 0.13. 0.14 covers the three likely causes (Silent Mode, the kind of tap that may start sound, sound left "interrupted") and shows a notice while sound is held back, but no iPad was available to test on: his next try is the test.
+- **Sound on iPad.** Philip reported no sound on his iPad with 0.13. 0.14 covered the three likely causes (Silent Mode, the kind of tap that may start sound, sound left "interrupted") and shows a notice while sound is held back. He confirmed it works; which of the three it was is not known.
 - **Feel.** No person has reported on 0.4 to 0.14. Balance comes from scripted contestants.
 - **Sound.** Nobody has heard the recordings, Claude included: a script cannot listen. They were picked and cut from measurements and spectrogram pictures, which show that a sound is there, when it starts and how loud it is, not whether it is any good. The Showgun's and the staff's shots are made from other recordings, and the two menu blips are still synthesised (`docs/AUDIO.md`). How the loops sound at the join, and whether the levels suit a real pair of speakers, are for Philip's ears.
 - **The Host's welcome clip.** Claude compared sixteen stills of it with the approved picture (same drawing style, same character) and looked at four pictures of the menu. No person has watched it move.
@@ -162,3 +165,4 @@ Thirteen, each with the choice made, in `docs/ASSET_MANIFEST.md`. The ones that 
 - 0.12 (28 Nov): Philip approved about 60 credits (stop at 100). Four pieces of music and forty effects generated, cut, levelled and built in; about 66 credits spent.
 - 0.13 (28 Nov): Philip asked for the intro animation as a 2D motion video in the picture's style, bullets for the default gun with energy as an upgrade, a voice for the Host with a crowd when a round is won, and a little reverb and delay on it. Approved 60 and 50 credits; about 4 and 24 spent. Voice chosen by Philip: Sterling.
 - 0.14 (28 Nov): Philip reported no sound on the iPad version and asked for the menu chime of his other games. Sound start-up reworked for iPad (untested on one), a notice while sound is held back, PALAX's tick and chime in the menus. The project went onto GitHub (phil526/dead-air) with a Pages play link.
+- 0.15 (28 Nov): Philip confirmed the iPad sound and asked for a primary weapon that never reloads. The Rating Rifle lost its magazine; the pick-up weapons kept theirs.

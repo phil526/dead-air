@@ -2,8 +2,8 @@
 
 Movement and aiming are independent. Firing never needs a second button: holding an
 aim direction fires, and a plain fire button with no aim direction shoots at the nearest
-member of staff. Every weapon reloads by itself when its magazine is empty; the HUD shows
-RELOAD and a RELOADING tag appears over the contestant.
+member of staff. The Rating Rifle never reloads (0.15). A pick-up weapon reloads by itself when its magazine is
+empty; the HUD shows RELOAD and a RELOADING tag appears over the contestant.
 
 ## In the show
 

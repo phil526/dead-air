@@ -6,7 +6,7 @@ in STUDIO 13, pick a sponsor in each commercial break, and then face the Host.
 
 **Play it:** https://phil526.github.io/dead-air/ (published from `main` by `.github/workflows/pages.yml`).
 
-**Status: prototype 0.14 (28 Nov 2026).** Channel 01, Studio 13 is playable from the main
+**Status: prototype 0.15 (28 Nov 2026).** Channel 01, Studio 13 is playable from the main
 menu to the results screen, laid out from the approved art pack and its Production V2
 supplement. The menus, HUD and 2D pictures come from the approved sheets and clean exports.
 Every model is built in Blender: the two contestants, the five staff, the Host and his desk,
@@ -96,7 +96,7 @@ Browser scripts use the Chromium and Playwright that ship with the cloud workspa
 - Three escalating rounds, a commercial break after each, then the Host on his hovering desk in three stages.
 - Staff: Stagehand, Runner, Cameraman, Bouncer, Hot Potato.
 - Weapons: Rating Rifle (the one you start with, unlimited spare ammunition), Showgun,
-  Spotlight Launcher, Buzzsaw Cannon. Each has a magazine and reloads by itself.
+  Spotlight Launcher, Buzzsaw Cannon. The Rating Rifle never reloads; each pick-up weapon has a magazine and reloads by itself.
 - Pick-ups: rating tokens, star points, med kit, temp shield, speed boost, power-up, extra life, mystery crate.
 - Hazards: Zap Panel, Saw Rail, Flame Jet, each with inactive, warning and active states. They hurt staff too.
 - Audience rating: rises with knockouts and streaks, falls when you are hit or idle, and multiplies winnings up to x5.

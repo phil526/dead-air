@@ -80,7 +80,7 @@ if (!only || only === 'keys') {
   check('HUD shows health, three lives, the Rating Rifle and pounds', await G(page, () => {
     const p = document.querySelector('.panel.p1');
     return p.querySelectorAll('.pips i').length === 10 && p.querySelectorAll('.hearts svg').length === 3 && /wpn_rifle|data:image/.test(p.querySelector('.wicon').src)
-      && p.querySelector('.ammo').textContent === '30 / ∞' && p.querySelector('.cash').textContent === '£0' && document.querySelector('.round').textContent === 'ROUND 1 OF 3';
+      && p.querySelector('.ammo').textContent === '∞' && p.querySelector('.cash').textContent === '£0' && document.querySelector('.round').textContent === 'ROUND 1 OF 3';
   }), await G(page, () => document.querySelector('.panel.p1 .ammo').textContent + ' ' + document.querySelector('.panel.p1 .cash').textContent));
   check('P2 panel is hidden for one contestant', await G(page, () => document.querySelector('.panel.p2').style.display === 'none'));
   if (shots) await page.screenshot({ path: `${shots}/e2e-start.png` });
@@ -107,12 +107,19 @@ if (!only || only === 'keys') {
   const aim2 = await G(page, () => ({ ax: window.__deadair.world.players[0].aimX, shots: window.__deadair.world.players[0].shots }));
   await page.keyboard.up('ArrowRight');
   check('arrow keys fire that way', aim2.ax > 0.9 && aim2.shots > aim.shots);
-  // emptying the magazine reloads it without being asked
-  await G(page, () => { window.__deadair.world.players[0].clip = 2; });
-  await page.keyboard.down('ArrowRight');
-  check('an empty magazine reloads by itself and says so', await waitState(page, () => window.__deadair.world.players[0].reloadT > 0 && document.querySelector('.panel.p1 .ammo').textContent === 'RELOAD', 8000));
-  check('the rifle is full again after the reload', await waitState(page, () => window.__deadair.world.players[0].clip > 20, 8000));
-  await page.keyboard.up('ArrowRight');
+  // the Rating Rifle has no magazine: it fires for as long as fire is held and never reloads.
+  // Six seconds of the show are stepped here directly, so a slow machine cannot change the count.
+  const held = await G(page, () => {
+    const w = window.__deadair.world, p = w.players[0], safe = p.invuln;
+    p.invuln = 1e9;
+    const before = p.shots; let reloading = 0;
+    for (let i = 0; i < 360; i++) { w.step(1 / 60, [{ mx: 0, mz: 0, ax: 1, az: 0, fire: true, dash: false }]); if (p.reloadT > 0) reloading++; }
+    w.events.length = 0;
+    p.invuln = safe;
+    return { fired: p.shots - before, reloading, weapon: p.weapon };
+  });
+  check('the rifle fires far past its old 30-shot magazine', held.weapon === 'rifle' && held.fired >= 40, held.fired + ' shots in 6 seconds of held fire');
+  check('and never stops to reload', held.reloading === 0 && await waitState(page, () => document.querySelector('.panel.p1 .ammo').textContent === '∞', 8000));
   // the fire key, with no mouse in use, shoots at the nearest enemy
   await waitEnemies(page);
   await page.keyboard.down('ArrowUp'); await page.waitForTimeout(60); await page.keyboard.up('ArrowUp'); // leaves mouse aim

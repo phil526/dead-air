@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.15 (28 Nov 2026)
+
+Philip, after confirming the iPad sound works: "The primary weapon, I don't want to reload. It
+should always just fire."
+
+- **The Rating Rifle never reloads.** It has no magazine now: hold fire and it fires for as long as
+  you like. Its ammo display shows only the infinity sign. In ten seconds of held fire it gets off
+  75 shots where the 30-shot magazine and its 0.7 second reload allowed about 64, so it is about a
+  sixth stronger over a long fight; nothing else was rebalanced.
+- The three pick-up weapons (Showgun, Spotlight Launcher, Buzzsaw Cannon) keep their magazines,
+  their reloads and their limited ammo, and hand back the rifle when they run out. That is Claude's
+  reading of "the primary weapon".
+
 ## 0.14 (28 Nov 2026)
 
 Philip, on the iPad version: "The sound is not working", and "I want to replace the menu with the

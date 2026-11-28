@@ -30,7 +30,7 @@ export interface WeaponDef {
   dmg: number;              // per projectile
   speed: number;
   life: number;             // seconds a projectile lasts (range = speed * life)
-  clip: number;             // shots before a reload
+  clip: number;             // shots before a reload; Infinity for a weapon that never reloads
   reserve: number;          // spare shots carried; Infinity for the starting weapon
   reload: number;           // seconds
   spread: number;           // random spread in radians
