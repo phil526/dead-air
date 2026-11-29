@@ -9,10 +9,25 @@ empty; the HUD shows RELOAD and a RELOADING tag appears over the contestant.
 
 | | Move | Aim and fire | Fire at nearest | Dodge | Pause |
 | --- | --- | --- | --- | --- | --- |
-| Controller | Left stick or D-pad | Right stick (fires while pushed) | RT, RB, X, Y or B | LT, LB or A | Start |
+| Controller | Left stick or D-pad | Right stick (fires while pushed) | RT, RB, X, Y or B | LT, LB or A | Menu (Start), View, or both sticks clicked together |
 | Keyboard and mouse | W A S D | Move the mouse, hold left button | F, E or left Ctrl | Space or left Shift | Esc or P |
 | Keyboard only | W A S D | Arrow keys (fires that way) | F, E or left Ctrl | Space or left Shift | Esc or P |
 | Touch | Left thumb anywhere on the left half | Hold right thumb to fire, drag to aim | Hold without dragging | DASH button | Pause button, bottom right |
+
+## On an Xbox, in the Edge browser (0.16)
+
+The console's browser uses the controller as a mouse pointer until it is told otherwise, and the
+game cannot change that itself. A gold notice at the top of the screen says what to do:
+
+1. Press **A** once anywhere on the game while the pointer is showing. That click is what lets the
+   sound start (a controller button on its own is not enough for a browser).
+2. Hold the **Menu** button and choose **Use game controls**. Now the sticks and buttons are the
+   game's, and B no longer means "back".
+3. Hold the **View** button for full screen.
+4. To pause, click **both sticks together** (the browser keeps a held Menu or View press for itself).
+
+GRAPHICS starts on MEDIUM on the console. If the picture ever drops out, reload the page: the game
+will have set GRAPHICS to LOW. Not tested on a console: see `scripts/xbox-check.mjs`.
 
 ## Two contestants on one screen
 
@@ -37,5 +52,5 @@ move between them, then choose.
 
 ## Testing switches (not for players)
 
-`?test` exposes `window.__deadair` (world, view, `start(n)`, `setBot(on)`, `skip()`, `fast(seconds)`).
+`?xbox` switches on the Xbox layout and notices on any device. `?test` exposes `window.__deadair` (world, view, `start(n)`, `setBot(on)`, `skip()`, `fast(seconds)`).
 `?autostart=1` or `?autostart=2` skips the menu. `?bot` lets the scripted contestant play.

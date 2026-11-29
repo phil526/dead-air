@@ -1,6 +1,7 @@
 // Keyboard + mouse, gamepads and touch sticks, merged into per-contestant inputs.
 import type { PlayerInput } from '../sim/types';
 import type { World } from '../sim/world';
+import { XBOX } from '../platform';
 
 export interface MenuInput { dx: number; dy: number; confirm: boolean; back: boolean; pause: boolean }
 
@@ -28,8 +29,10 @@ export class Input {
   /** True on phones and tablets. */
   touchDevice = false;
   private axisSeen: Record<number, boolean[]> = {};
-  /** True when the last input came from a gamepad (used for on-screen hints). */
-  padUsed = false;
+  /** True when the last input came from a gamepad (used for on-screen hints). A console only has a gamepad. */
+  padUsed = XBOX;
+  /** When the mouse pointer last moved (on an Xbox the controller moves it until "game controls" are chosen). */
+  private mouseMovedAt = -1e9;
   screenToGround: (x: number, y: number) => { x: number; z: number } | null = () => null;
 
   constructor(private canvas: HTMLElement, private touchLayer: HTMLElement) {
@@ -49,7 +52,7 @@ export class Input {
     });
     window.addEventListener('keyup', e => this.keys.delete(e.code));
     window.addEventListener('blur', () => { this.keys.clear(); this.mouseDown = false; });
-    window.addEventListener('mousemove', e => { this.mouseX = e.clientX; this.mouseY = e.clientY; this.mouseActive = true; });
+    window.addEventListener('mousemove', e => { this.mouseX = e.clientX; this.mouseY = e.clientY; this.mouseActive = true; this.mouseMovedAt = performance.now(); });
     canvas.addEventListener('mousedown', e => { if (e.button === 0) { this.mouseDown = true; this.mouseActive = true; this.mouseX = e.clientX; this.mouseY = e.clientY; } });
     window.addEventListener('mouseup', e => { if (e.button === 0) this.mouseDown = false; });
     canvas.addEventListener('contextmenu', e => e.preventDefault());
@@ -75,7 +78,7 @@ export class Input {
     const layer = this.touchLayer;
     const mv = this.makeStick('move', 'MOVE'), am = this.makeStick('aim', 'FIRE');
     // On a phone or tablet the sticks are on screen before the first touch.
-    this.touchDevice = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+    this.touchDevice = !XBOX && (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0);
     if (this.touchDevice) layer.classList.add('used');
     const dashBtn = document.createElement('div');
     dashBtn.className = 'tdash';
@@ -126,6 +129,9 @@ export class Input {
   }
 
   // ---------------------------------------------------------------- pads
+  /** True while the pointer has moved in the last few seconds. */
+  get pointerMoving(): boolean { return performance.now() - this.mouseMovedAt < 4000; }
+
   pads(): Gamepad[] {
     const list = navigator.getGamepads ? navigator.getGamepads() : [];
     const out: Gamepad[] = [];
@@ -199,7 +205,9 @@ export class Input {
         prev.t = now;
       }
       prev.x = x; prev.y = y;
-      const a = btn(0), b = btn(1), start = btn(9);
+      // Pause: Menu, View, or both sticks clicked together (the Xbox browser keeps a held Menu or View
+      // press for itself, so the sticks are the one that always reaches the game there).
+      const a = btn(0), b = btn(1), start = btn(9) || btn(8) || (btn(10) && btn(11));
       if (a && !prev.a) { this.menu.confirm = true; this.padUsed = true; }
       if (b && !prev.b) this.menu.back = true;
       if (start && !prev.start) this.menu.pause = true;
@@ -284,8 +292,8 @@ export class Input {
   /** Which device drives each contestant, for the on-screen labels. */
   describe(numPlayers: number): string[] {
     const n = this.pads().length;
-    if (numPlayers === 1) return [n ? 'Controller or keyboard' : this.touchUsed ? 'Touch' : 'Keyboard + mouse'];
-    if (n >= 2) return ['Controller 1', 'Controller 2'];
+    if (numPlayers === 1) return [XBOX ? 'Controller' : n ? 'Controller or keyboard' : this.touchUsed ? 'Touch' : 'Keyboard + mouse'];
+    if (n >= 2 || XBOX) return ['Controller 1', 'Controller 2'];
     if (n === 1) return ['Keyboard + mouse', 'Controller'];
     return ['WASD + mouse', 'Arrows + IJKL'];
   }

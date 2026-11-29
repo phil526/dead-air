@@ -12,6 +12,7 @@ import { DEFAULT_CHANNEL } from './channels';
 import type { Reaction } from './sim/channel';
 import { PLAYER } from './sim/config';
 import type { Checkpoint } from './sim/types';
+import { XBOX } from './platform';
 
 type State = 'menu' | 'playing' | 'paused' | 'break' | 'results';
 
@@ -20,7 +21,8 @@ const TEST = params.has('test');
 
 function loadSettings(): Settings {
   const touch = matchMedia('(pointer: coarse)').matches;
-  const s: Settings = { sfx: 0.8, music: 0.5, quality: touch ? 'medium' : 'high', shake: true, difficulty: 'normal', crt: true, glow: true, recorded: true, voice: true };
+  // an Xbox starts on MEDIUM: the HIGH picture has been reported to crash the older consoles' browser
+  const s: Settings = { sfx: 0.8, music: 0.5, quality: touch || XBOX ? 'medium' : 'high', shake: true, difficulty: 'normal', crt: true, glow: true, recorded: true, voice: true };
   try {
     const raw = localStorage.getItem('deadair.settings');
     if (raw) Object.assign(s, JSON.parse(raw));
@@ -39,18 +41,28 @@ app.innerHTML = `<canvas></canvas><div id="texts"></div><div id="touch"></div><d
   <div class="rotate">TURN YOUR DEVICE SIDEWAYS<br>TO GO ON AIR</div><div id="fade"></div>`;
 const canvas = app.querySelector('canvas')!;
 const touchLayer = app.querySelector('#touch') as HTMLElement;
-// A small notice while the browser is still holding the sound back (it needs a tap, a click or a key;
-// a controller button does not count). It goes as soon as the sound is running.
+// A small notice at the top of the screen for the things only the player can put right:
+// the browser still holding the sound back (it needs a tap, a click or a key; a controller button does
+// not count), the Xbox browser still using the controller as a mouse pointer, or the picture lost.
 const soundNote = document.createElement('div');
 soundNote.className = 'soundnote';
 app.appendChild(soundNote);
-let soundHeld = 0;
+app.classList.toggle('tv', XBOX);
+let soundHeld = 0, pictureLost = false;
 function soundNotice() {
   const wanted = settings.sfx > 0 || settings.music > 0;
   if (!wanted || !audio.blocked) soundHeld = 0; else if (!soundHeld) soundHeld = performance.now();
-  const show = soundHeld > 0 && performance.now() - soundHeld > 1200;
-  if (show) soundNote.textContent = audio.state === 'interrupted' ? 'SOUND PAUSED: TAP TO BRING IT BACK' : matchMedia('(pointer: coarse)').matches ? 'TAP THE SCREEN FOR SOUND' : 'CLICK OR PRESS A KEY FOR SOUND';
-  soundNote.classList.toggle('on', show);
+  const silent = soundHeld > 0 && performance.now() - soundHeld > 1200;
+  // On an Xbox the page sees no controller, or the pointer keeps moving, until "game controls" are chosen.
+  const pointer = XBOX && !useBot && (input.pads().length === 0 || input.pointerMoving);
+  let text = '';
+  if (pictureLost) text = 'THE PICTURE DROPPED OUT: RELOAD THE PAGE. GRAPHICS ARE NOW SET TO LOW.';
+  else if (pointer) text = (silent ? 'PRESS A ONCE FOR SOUND. THEN ' : 'TO PLAY: ') + 'HOLD THE MENU BUTTON \u2630, CHOOSE "USE GAME CONTROLS", THEN PRESS A';
+  // with game controls on, only the menus say so: nothing can be done about it in the middle of a round
+  else if (silent && XBOX) text = state === 'playing' ? '' : 'FOR SOUND: HOLD \u2630, CHOOSE BROWSING CONTROLS, PRESS A ON THE GAME, THEN SWITCH BACK';
+  else if (silent) text = audio.state === 'interrupted' ? 'SOUND PAUSED: TAP TO BRING IT BACK' : matchMedia('(pointer: coarse)').matches ? 'TAP THE SCREEN FOR SOUND' : 'CLICK OR PRESS A KEY FOR SOUND';
+  if (text && soundNote.textContent !== text) soundNote.textContent = text;
+  soundNote.classList.toggle('on', !!text);
 }
 
 const settings = loadSettings();
@@ -58,6 +70,9 @@ const audio = new GameAudio();
 const view = new View(canvas, app.querySelector('#texts') as HTMLElement, settings.quality);
 const input = new Input(touchLayer, touchLayer);
 input.screenToGround = (x, y) => view.screenToGround(x, y);
+// Out of graphics memory: drop to the LOW picture (kept for next time) and tell the player.
+view.onPictureLost = () => { pictureLost = true; settings.quality = 'low'; save('deadair.settings', settings); if (state === 'playing') pause(); };
+view.onPictureBack = () => { pictureLost = false; view.setQuality('low'); };
 
 let state: State = 'menu';
 /** The channel being broadcast. Only Channel 01 exists so far; nothing below is specific to it. */
@@ -182,7 +197,7 @@ function hintText(): string {
   // The controls stay on screen until the contestant has fired a shot.
   const fired = world.players.some(p => p.shots > 0);
   if (hintT <= 0 && fired) return '';
-  if (input.padUsed) return 'LEFT STICK move  ·  RIGHT STICK or X fire  ·  A dodge';
+  if (input.padUsed) return 'LEFT STICK move  ·  RIGHT STICK or X fire  ·  A dodge' + (XBOX ? '  ·  CLICK BOTH STICKS pause' : '');
   if (input.touchUsed || input.touchDevice) return 'LEFT THUMB move  ·  HOLD RIGHT THUMB to fire, drag to aim';
   return 'WASD move  ·  CLICK or F to fire, mouse aims  ·  SPACE dodge';
 }
@@ -223,6 +238,8 @@ function frame(now: number) {
   clock += dt;
   soundNotice();
   const menu = input.takeMenu();
+  // a controller button is not supposed to be enough to start the sound, but it costs nothing to ask
+  if (menu.confirm && audio.blocked) audio.unlock();
   let simDt = dt;
 
   switch (state) {

@@ -11,6 +11,7 @@ import type { MenuInput } from '../input/input';
 import type { Quality } from '../render/view';
 import { ART } from '../render/pictures';
 import type { Taunt } from './taunts';
+import { XBOX } from '../platform';
 import clipSheet from '../assets/video/host_welcome_clip.webp';
 import CLIP from '../assets/video/host_welcome_clip.json';
 
@@ -45,7 +46,7 @@ const DIFFS: Difficulty[] = ['easy', 'normal', 'hard'];
 const REWARD_ICON: Record<RewardId, string> = { speed: 'pk_speed', shield: 'pk_shield', life: 'pk_life', bonus: 'pk_star', power: 'pk_power' };
 const SEGMENTS = 12;
 const HEART = '<svg viewBox="0 0 16 15"><path d="M8 15S.5 10 .5 4.8C.5 2.2 2.5.5 4.600.5 6 .5 7.300 1.300 8 2.600 8.700 1.300 10 .5 11.400.5c2.100 0 4.100 1.700 4.100 4.300C15.500 10 8 15 8 15z"/></svg>';
-const VERSION = '0.15';
+const VERSION = '0.16';
 const img = (name: string, cls = '') => `<img class="${cls}" src="${ART[name] || ''}" alt="" draggable="false">`;
 /** Little line icons for the menu buttons, as on the approved menu sheet. */
 const ICON: Record<string, string> = {
@@ -263,10 +264,11 @@ export class UI {
     const ch = this.channel;
     el.innerHTML = `<h3>HOW TO PLAY</h3>
       <div class="how">
-        <div><h4>CONTROLLER</h4><b>Left stick</b> move<br><b>Right stick</b> aim and fire<br><b>X, Y, B, RT or RB</b> fire at the nearest<br><b>LT, LB or A</b> dodge<br><b>Start</b> pause</div>
-        <div><h4>KEYBOARD + MOUSE</h4><b>WASD</b> move<br><b>Mouse</b> aim, <b>click</b> or <b>F</b> fire<br><b>Arrow keys</b> fire that way<br><b>Space</b> dodge &nbsp; <b>Esc</b> pause</div>
-        <div><h4>TOUCH</h4><b>Left thumb</b> move<br><b>Right thumb</b> hold to fire, drag to aim<br><b>DASH</b> button to dodge</div>
-        <div><h4>TWO PLAYERS</h4>Two controllers, or one controller plus the keyboard.<br>No controller: <b>WASD + mouse</b> and <b>Arrows + IJKL</b> (Right Shift dodges).</div>
+        <div><h4>CONTROLLER</h4><b>Left stick</b> move<br><b>Right stick</b> aim and fire<br><b>X, Y, B, RT or RB</b> fire at the nearest<br><b>LT, LB or A</b> dodge<br><b>Menu, View</b> or <b>both sticks clicked</b> pause</div>
+        ${XBOX ? '<div><h4>ON AN XBOX</h4>Press <b>A</b> on the game once for sound. Then hold the <b>Menu</b> button and choose <b>Use game controls</b>. Hold <b>View</b> for full screen. Click <b>both sticks</b> to pause.</div>' : ''}
+        ${XBOX ? '' : `<div><h4>KEYBOARD + MOUSE</h4><b>WASD</b> move<br><b>Mouse</b> aim, <b>click</b> or <b>F</b> fire<br><b>Arrow keys</b> fire that way<br><b>Space</b> dodge &nbsp; <b>Esc</b> pause</div>
+        <div><h4>TOUCH</h4><b>Left thumb</b> move<br><b>Right thumb</b> hold to fire, drag to aim<br><b>DASH</b> button to dodge</div>`}
+        ${XBOX ? '<div><h4>TWO PLAYERS</h4>Switch on a second controller, then set <b>CONTESTANTS</b> to 2 on the main menu.</div>' : `<div><h4>TWO PLAYERS</h4>Two controllers, or one controller plus the keyboard.<br>No controller: <b>WASD + mouse</b> and <b>Arrows + IJKL</b> (Right Shift dodges).</div>`}
         <div><h4>THE SHOW</h4>Survive <b>${ch.waves.length} rounds</b>, then face <b>${ch.boss.name}</b>. Your <b>${weaponOf(ch, ch.startWeapon).name}</b> never runs dry and never needs to reload. Pick up the ${ch.weapons.filter(w => w.id !== ch.startWeapon).map(w => `<b>${w.name}</b>`).join(', ')} while the ammo lasts. Dodging makes you untouchable for a moment.</div>
         <div><h4>RATINGS</h4>Keep the action coming to raise the <b>audience rating</b>: it multiplies your winnings up to <b>x5</b>. Fill it for a <b>sponsor drop</b>, and choose a <b>sponsor</b> in every commercial break. Yellow flashing floor means a hazard is about to fire.</div>
       </div>`;
@@ -295,7 +297,8 @@ export class UI {
     this.add(l, 'SCREEN SHAKE', sh, { value: () => (s.shake ? 'ON' : 'OFF'), left: sh, right: sh });
     const crt = () => { s.crt = !s.crt; this.h.settingsChanged(); };
     this.add(l, 'TV SCAN LINES', crt, { value: () => (s.crt ? 'ON' : 'OFF'), left: crt, right: crt });
-    if (document.fullscreenEnabled) this.add(l, 'FULL SCREEN', () => this.h.fullscreen());
+    // not on an Xbox: a controller button may not ask for full screen there (hold the View button instead)
+    if (document.fullscreenEnabled && !XBOX) this.add(l, 'FULL SCREEN', () => this.h.fullscreen());
     this.add(l, 'HOW TO PLAY', () => this.show('how'), { icon: 'info', id: 'how' });
     this.add(l, 'BACK', () => this.show(this.back), { icon: 'back' });
   }

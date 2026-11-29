@@ -7,9 +7,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#241a3d">
 <title>DEAD AIR</title>
+<!-- Shown while the game (one large file) is still arriving, so a slow connection sees this and not a white page. -->
+<style>
+html, body { margin: 0; height: 100%; background: #0d0816; }
+.boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2vh; text-align: center; color: #fff8f0; font-family: "Arial Black", "Arial Rounded MT Bold", Impact, system-ui, sans-serif; font-weight: 900; font-style: italic; }
+.boot b { font-size: clamp(34px, 9vw, 120px); line-height: 1; text-shadow: .05em .05em 0 #ff2ec9, .1em .1em 0 #4a1c9c; }
+.boot span { font-size: clamp(13px, 2.2vw, 30px); letter-spacing: .12em; color: #ffc94d; animation: boot 1.2s steps(2) infinite; }
+.boot small { font-size: clamp(10px, 1.3vw, 18px); font-style: normal; letter-spacing: .08em; opacity: .7; }
+@keyframes boot { 50% { opacity: .35; } }
+</style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div class="boot"><b>DEAD AIR</b><span>PLEASE STAND BY</span><small>LOADING THE SHOW</small></div></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -7,11 +7,13 @@ const out = process.argv[2];
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
 const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
 const script = html.match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/);
-if (!script || !styles) throw new Error('build output not recognised');
+// the app container, with the "please stand by" page that shows while the script arrives
+const at = html.indexOf('<div id="app">'), app = at < 0 ? '' : html.slice(at, html.indexOf('</div></div>', at) + 12);
+if (!script || !styles || !app.includes('boot')) throw new Error('build output not recognised');
 const page = `<title>DEAD AIR</title>
 <style>:root{color-scheme:dark}
 ${styles}</style>
-<div id="app"></div>
+${app}
 <script type="module">${script[1]}</script>
 `;
 writeFileSync(out, page);

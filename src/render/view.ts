@@ -192,10 +192,17 @@ export class View {
   private worldGroup = new THREE.Group();
   private doorGlows: { id: string; mesh: THREE.Mesh; k: number }[] = [];
 
+  /** Called when the browser takes the picture away (out of graphics memory), and when it gives it back. */
+  onPictureLost: () => void = () => {};
+  onPictureBack: () => void = () => {};
+
   constructor(canvas: HTMLCanvasElement, textLayer: HTMLElement, quality: Quality) {
     this.quality = quality;
     this.textLayer = textLayer;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: quality !== 'low', powerPreference: 'high-performance' });
+    // A console or phone that runs out of graphics memory drops the picture; say so instead of freezing.
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.onPictureLost(); });
+    canvas.addEventListener('webglcontextrestored', () => this.onPictureBack());
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -385,8 +392,6 @@ export class View {
   setQuality(q: Quality) {
     const rebuild = (q === 'low') !== (this.quality === 'low');
     this.quality = q;
-    const cap = q === 'low' ? 1 : q === 'medium' ? 1.5 : 2;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap));
     this.renderer.shadowMap.enabled = q !== 'low';
     this.sun.castShadow = q !== 'low';
     const size = q === 'high' ? 2048 : 1024;
@@ -529,6 +534,11 @@ export class View {
   resize() {
     const canvas = this.renderer.domElement;
     const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    // How sharp to draw: the screen's own sharpness up to a cap, and never more pixels than the
+    // setting allows, so a 4K television or monitor does not make the game draw a 4K picture.
+    const q = this.quality, cap = q === 'low' ? 1 : q === 'medium' ? 1.5 : 2;
+    const budget = q === 'low' ? 1920 * 1080 : q === 'medium' ? 2560 * 1440 : 3840 * 2160;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(budget / Math.max(1, w * h))));
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
