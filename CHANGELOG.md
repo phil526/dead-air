@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.16 (29 Nov 2026)
+
+Philip: "optimise all my games to work on the edge browser on my xbox as well".
+
+No Xbox is to hand, so none of this has been seen on a console. It is built from what other web
+games' makers report about the console's Edge browser, and checked in Chromium with the console
+layout switched on (`?xbox`) and a fake controller: `scripts/xbox-check.mjs`, 31 checks.
+
+- **No more white page while the game arrives.** The game is one 14 MB file, and the build put all
+  of it in the page's `<head>`, so a browser showed a blank white page until the last byte was in:
+  on a slow connection that looks broken. The script now sits at the end of the page and a small
+  dark "DEAD AIR, PLEASE STAND BY" page shows first. This helps every device, not only the Xbox.
+- **The controller.** The Xbox browser uses the controller as a mouse pointer (and B as "back")
+  until the player holds the Menu button and chooses "Use game controls"; only then does a page see
+  the sticks and buttons. The game cannot make that switch itself, so on an Xbox a gold notice says
+  how: "HOLD THE MENU BUTTON, CHOOSE USE GAME CONTROLS, THEN PRESS A". It shows while the page can see no
+  controller, or while the pointer is still moving, and goes once the controller is the game's.
+- **Sound on the console.** A browser only starts sound inside a click, and a controller button is
+  not one. Pressing A while the controller is still a pointer is a click, so the notice asks for
+  that first: "PRESS A ONCE FOR SOUND. THEN HOLD THE MENU BUTTON...".
+- **Pause without the Menu button.** The console's browser keeps a held Menu or View press for
+  itself, so pause is now also **both sticks clicked together** (and the View button), on every
+  controller. One stick clicked alone does nothing.
+- **Television layout** (Xbox only): the HUD and menus keep 3.5% clear of every edge of the screen,
+  which some sets crop, and the lettering is larger for reading from a sofa. No touch sticks, the
+  hints and HOW TO PLAY talk about the controller, and OPTIONS has no FULL SCREEN item (a controller
+  button may not ask for it: hold the View button instead).
+- **A lighter picture on the console.** GRAPHICS starts on MEDIUM there (HIGH is reported to crash
+  the browser on the older Xbox One consoles). On every device the game now never draws more
+  pixels than the setting allows (LOW 1920 x 1080, MEDIUM 2560 x 1440, HIGH 3840 x 2160), so a 4K
+  television or monitor no longer means a 4K picture on LOW or MEDIUM.
+- **If the picture drops out** (the browser ran out of graphics memory), the game pauses, says so,
+  and sets GRAPHICS to LOW for when the page is reloaded, on any device.
+
 ## 0.15 (28 Nov 2026)
 
 Philip, after confirming the iPad sound works: "The primary weapon, I don't want to reload. It

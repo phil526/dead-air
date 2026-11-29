@@ -6,7 +6,7 @@ in STUDIO 13, pick a sponsor in each commercial break, and then face the Host.
 
 **Play it:** https://phil526.github.io/dead-air/ (published from `main` by `.github/workflows/pages.yml`).
 
-**Status: prototype 0.15 (28 Nov 2026).** Channel 01, Studio 13 is playable from the main
+**Status: prototype 0.16 (29 Nov 2026).** Channel 01, Studio 13 is playable from the main
 menu to the results screen, laid out from the approved art pack and its Production V2
 supplement. The menus, HUD and 2D pictures come from the approved sheets and clean exports.
 Every model is built in Blender: the two contestants, the five staff, the Host and his desk,
@@ -64,6 +64,8 @@ Other tools:
   plays the whole show with the scripted contestant and saves a screenshot of every stage.
 - `node scripts/intro.mjs http://localhost:4173/ <folder> [seconds,seconds,...] [width] [height]`
   saves pictures of the intro screen, and of the Host's screen alone, at moments of his 2D clip.
+- `node scripts/xbox-check.mjs http://localhost:4173/` checks the Xbox layout, notices and pause
+  (in Chromium with `?xbox`; not on a console).
 - `node scripts/audio-check.mjs http://localhost:4173/` checks that the recordings in
   `assets/audio/` decode and play in the built game, that the option brings back the old sound,
   and that the music comes round exactly on its loop, and that the Host's voice takes turns

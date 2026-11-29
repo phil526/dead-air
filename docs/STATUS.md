@@ -1,5 +1,9 @@
 # Status
 
+## Prototype 0.16 (29 Nov 2026): the Edge browser on an Xbox
+
+See CHANGELOG. Not seen on a console; checked in Chromium with `?xbox` (`scripts/xbox-check.mjs`).
+
 ## Prototype 0.15 (28 Nov 2026): the Rating Rifle never reloads
 
 0.14 (same day): sound start-up reworked for the iPad (Philip confirmed it works), and PALAX's tick and chime in the menus.
@@ -83,6 +87,7 @@ a fallback and show for a moment while the models are read.
 | `scripts/audio-check.mjs` on 0.13 | All 95 recordings are in the build (65 names); effects decode on the first click, the Host's lines just after, music when wanted; OLD SYNTH plays no recording and RECORDED brings them back; the break music restarts exactly on its loop; the Host's voice: 11 checks (he opens the show, urgent lines cut in, lines that matter wait, small talk gives way, the music steps back and returns, HOST VOICE off silences him) |
 | 0.14 on its final build | `npm test` 32 of 32; browser checks 81 of 81 (keys 65, controllers 9, touch 7), no console errors; `scripts/audio-check.mjs` 20 of 20 (3 new: the menus tick and chime, in both sound sets); `scripts/sound-start.mjs` 9 of 9: the notice while sound is held back, one click or tap starts it, a key wakes it after it is put to sleep, an iPad is asked for a "playback" session, an older iPad gets the silent looping clip, a desktop gets neither. **Chromium with the iPad's audio session faked, not an iPad.** |
 | 0.15 on its final build | `npm test` 32 of 32 (the rifle test now holds fire for ten seconds: 75 shots, no reload); browser checks 81 of 81 (keys 65, controllers 9, touch 7), no console errors; `scripts/audio-check.mjs` 20 of 20. `scripts/sound-start.mjs` was not rerun: the sound start-up code is unchanged since 0.14. |
+| 0.16 | `npm test` 32 of 32; browser checks 81 of 81 (keys 65, controllers 9, touch 7), no console errors; `scripts/audio-check.mjs` 20 of 20; `scripts/sound-start.mjs` 9 of 9; `scripts/xbox-check.mjs` 31 of 31 (new: the loading page comes before the script, the console layout and notices, a click with the pointer starts the sound, pause on both sticks or View, the picture dropping out and coming back, a 4K screen drawing no more than 2560 x 1440 on MEDIUM, and a PC left as it was). The notice's wording gained "THEN PRESS A" after the full run; only `xbox-check` was rerun on the final build. **Chromium with `?xbox` and a fake controller, not a console.** |
 | `scripts/audio-levels.mjs` on 0.12: every sound played as the recording and as the old synthesised one, the game's output measured | Effects land 3 dB above the old ones, or at a set floor where the old one was nearly inaudible. Music at the default volume: recorded -31 to -34 dB against synthesised -30 to -37 dB. Numbers in `tools/audio/levels-measured.json` |
 | `scripts/audio-play.mjs`: the scripted contestant plays a minute in real time with the sound on | Eighteen different recordings heard, the show music playing, the output never reached full scale (highest peak -3 dB), no errors |
 | The music loops | Tempo found in each piece matches the tempo asked for (104, 132, 150, 112); the beat before each loop point and at the start agree to about 15 ms |
@@ -166,3 +171,4 @@ Thirteen, each with the choice made, in `docs/ASSET_MANIFEST.md`. The ones that 
 - 0.13 (28 Nov): Philip asked for the intro animation as a 2D motion video in the picture's style, bullets for the default gun with energy as an upgrade, a voice for the Host with a crowd when a round is won, and a little reverb and delay on it. Approved 60 and 50 credits; about 4 and 24 spent. Voice chosen by Philip: Sterling.
 - 0.14 (28 Nov): Philip reported no sound on the iPad version and asked for the menu chime of his other games. Sound start-up reworked for iPad (untested on one), a notice while sound is held back, PALAX's tick and chime in the menus. The project went onto GitHub (phil526/dead-air) with a Pages play link.
 - 0.15 (28 Nov): Philip confirmed the iPad sound and asked for a primary weapon that never reloads. The Rating Rifle lost its magazine; the pick-up weapons kept theirs.
+- 0.16 (29 Nov): Philip asked for all his games to work in the Edge browser on his Xbox. Loading page, controller and sound notices, pause on both sticks, television layout, lighter picture. Untested on a console.
