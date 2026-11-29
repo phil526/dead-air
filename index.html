@@ -19,6 +19,19 @@ html, body { margin: 0; height: 100%; background: #0d0816; }
 </head>
 <body>
 <div id="app"><div class="boot"><b>DEAD AIR</b><span>PLEASE STAND BY</span><small>LOADING THE SHOW</small></div></div>
+<script>
+// Until the game is up, anything that stops it starting is written on the loading page, where a
+// console or tablet player can read it out or photograph it (they have no developer tools).
+(function () {
+  var say = function (text) {
+    var boot = document.querySelector('.boot'); if (!boot) return;
+    var line = document.createElement('small'); line.textContent = text; boot.appendChild(line);
+  };
+  window.addEventListener('error', function (e) { say('COULD NOT START: ' + (e.message || 'a file did not load') + (e.lineno ? ' (line ' + e.lineno + ')' : '')); }, true);
+  window.addEventListener('unhandledrejection', function (e) { say('COULD NOT START: ' + (e.reason && e.reason.message || e.reason)); });
+  setTimeout(function () { say('STILL LOADING: THE GAME IS ONE 14 MB FILE'); }, 20000);
+})();
+</script>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -64,7 +64,7 @@ Other tools:
   plays the whole show with the scripted contestant and saves a screenshot of every stage.
 - `node scripts/intro.mjs http://localhost:4173/ <folder> [seconds,seconds,...] [width] [height]`
   saves pictures of the intro screen, and of the Host's screen alone, at moments of his 2D clip.
-- `node scripts/xbox-check.mjs http://localhost:4173/` checks the Xbox layout, notices and pause
+- `node scripts/xbox-check.mjs http://localhost:4173/` checks the loading page, the Xbox layout, notices and pause
   (in Chromium with `?xbox`; not on a console).
 - `node scripts/audio-check.mjs http://localhost:4173/` checks that the recordings in
   `assets/audio/` decode and play in the built game, that the option brings back the old sound,

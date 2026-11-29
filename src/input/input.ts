@@ -37,6 +37,22 @@ export class Input {
 
   constructor(private canvas: HTMLElement, private touchLayer: HTMLElement) {
     window.addEventListener('keydown', e => {
+      // Some Xbox browsers send the controller as keys named GamepadA, GamepadDPadUp and so on. They are
+      // kept from the browser (B would go "back"), and drive the menus when the page sees no controller.
+      if (e.key && e.key.startsWith('Gamepad')) {
+        e.preventDefault();
+        if (e.repeat || this.pads().length) return;
+        switch (e.key) {
+          case 'GamepadDPadUp': case 'GamepadLeftThumbstickUp': this.menu.dy = -1; break;
+          case 'GamepadDPadDown': case 'GamepadLeftThumbstickDown': this.menu.dy = 1; break;
+          case 'GamepadDPadLeft': case 'GamepadLeftThumbstickLeft': this.menu.dx = -1; break;
+          case 'GamepadDPadRight': case 'GamepadLeftThumbstickRight': this.menu.dx = 1; break;
+          case 'GamepadA': this.menu.confirm = true; break;
+          case 'GamepadB': this.menu.back = true; break;
+          case 'GamepadMenu': case 'GamepadView': this.menu.pause = true; break;
+        }
+        return;
+      }
       if (e.repeat) { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault(); return; }
       this.keys.add(e.code);
       switch (e.code) {
