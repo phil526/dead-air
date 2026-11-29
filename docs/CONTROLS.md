@@ -26,6 +26,9 @@ game cannot change that itself. A gold notice at the top of the screen says what
 3. Hold the **View** button for full screen.
 4. To pause, click **both sticks together** (the browser keeps a held Menu or View press for itself).
 
+The game also asks the browser for the controller by itself and guards the B button's "back"; if
+the console honours that, step 2 is not needed and the notice simply never asks for it.
+
 GRAPHICS starts on MEDIUM on the console. If the picture ever drops out, reload the page: the game
 will have set GRAPHICS to LOW. Not tested on a console: see `scripts/xbox-check.mjs`.
 

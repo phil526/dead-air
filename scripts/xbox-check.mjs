@@ -35,6 +35,7 @@ const waitFor = (page, fn, ms = 8000) => page.waitForFunction(fn, null, { timeou
   const boot = html.indexOf('class="boot"'), script = html.indexOf('<script type="module"'), head = html.indexOf('</head>');
   check('the "please stand by" page comes before the game script', boot > 0 && script > boot, `${boot} < ${script}`);
   check('the game script is no longer in <head>', script > head);
+  check('start-up errors are written on the loading page', /COULD NOT START/.test(html.slice(boot, script)));
   check('the page is dark before the game arrives', /html, body \{[^}]*background: #0d0816/.test(html.slice(0, head)));
 }
 
@@ -44,6 +45,15 @@ const waitFor = (page, fn, ms = 8000) => page.waitForFunction(fn, null, { timeou
   check('the television layout is on', await page.evaluate(() => document.getElementById('app').classList.contains('tv')));
   check('the picture starts on MEDIUM', await page.evaluate(() => window.__deadair.view.quality) === 'medium');
   check('no touch sticks on a console', await page.evaluate(() => !window.__deadair.input.touchDevice && !document.getElementById('app').classList.contains('touchui')));
+  check('the browser is asked to leave the controller to the game', await page.evaluate(() => navigator.gamepadInputEmulation === 'gamepad'));
+  check('"back" has a spare history entry to land on', await page.evaluate(() => history.state && history.state.deadair === 1));
+  await page.evaluate(() => history.back()); await page.waitForTimeout(300);
+  check('after "back" the game is still up, with another spare entry', await page.evaluate(() => !!window.__deadair && history.state && history.state.deadair === 1));
+  await page.evaluate(() => { const key = k => window.dispatchEvent(new KeyboardEvent('keydown', { key: k, cancelable: true })); window.__kd = key('GamepadDPadDown'); });
+  await page.waitForTimeout(200);
+  check('controller sent as keys: D-pad moves the menu', await page.evaluate(() => document.querySelector('[data-s="title"] .item.focus')?.textContent.includes('CONTESTANTS')));
+  check('controller sent as keys: kept from the browser', await page.evaluate(() => { const e = new KeyboardEvent('keydown', { key: 'GamepadB', cancelable: true }); window.dispatchEvent(e); return e.defaultPrevented; }));
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'GamepadDPadUp', cancelable: true })));
   check('the loading page has gone', await page.evaluate(() => !document.querySelector('.boot')));
   await page.waitForTimeout(600);
   const n1 = await note(page);
@@ -113,6 +123,7 @@ const waitFor = (page, fn, ms = 8000) => page.waitForFunction(fn, null, { timeou
   check('PC: no television layout', await page.evaluate(() => !document.getElementById('app').classList.contains('tv')));
   check('PC: picture still starts on HIGH at full sharpness', await page.evaluate(() => window.__deadair.view.quality === 'high' && window.__deadair.view.renderer.getPixelRatio() === devicePixelRatio));
   await page.waitForTimeout(600);
+  check('PC: "back" is left alone', await page.evaluate(() => !history.state && navigator.gamepadInputEmulation !== 'gamepad'));
   check('PC: no Xbox note', !/GAME CONTROLS/.test(await note(page)));
   await page.evaluate(() => window.__deadair.ui.show('how'));
   check('PC: HOW TO PLAY keeps keyboard and touch', await page.evaluate(() => /KEYBOARD \+ MOUSE/.test(document.querySelector('[data-s="how"]').textContent) && !/ON AN XBOX/.test(document.querySelector('[data-s="how"]').textContent)));

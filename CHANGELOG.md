@@ -6,7 +6,7 @@ Philip: "optimise all my games to work on the edge browser on my xbox as well".
 
 No Xbox is to hand, so none of this has been seen on a console. It is built from what other web
 games' makers report about the console's Edge browser, and checked in Chromium with the console
-layout switched on (`?xbox`) and a fake controller: `scripts/xbox-check.mjs`, 31 checks.
+layout switched on (`?xbox`) and a fake controller: `scripts/xbox-check.mjs`, 38 checks.
 
 - **No more white page while the game arrives.** The game is one 14 MB file, and the build put all
   of it in the page's `<head>`, so a browser showed a blank white page until the last byte was in:
@@ -17,6 +17,11 @@ layout switched on (`?xbox`) and a fake controller: `scripts/xbox-check.mjs`, 31
   the sticks and buttons. The game cannot make that switch itself, so on an Xbox a gold notice says
   how: "HOLD THE MENU BUTTON, CHOOSE USE GAME CONTROLS, THEN PRESS A". It shows while the page can see no
   controller, or while the pointer is still moving, and goes once the controller is the game's.
+  The game also asks the browser to hand the controller over by itself (`gamepadInputEmulation`,
+  which older Xbox browsers honour), keeps the B button's "back" from leaving the page, and, where
+  the browser sends the controller as keys (GamepadA, GamepadDPadUp...), lets those work the menus.
+- **If the game cannot start**, the loading page now says why ("COULD NOT START: ..."), so it can
+  be read out or photographed on a console or tablet, and after 20 seconds it says it is still loading.
 - **Sound on the console.** A browser only starts sound inside a click, and a controller button is
   not one. Pressing A while the controller is still a pointer is a click, so the notice asks for
   that first: "PRESS A ONCE FOR SOUND. THEN HOLD THE MENU BUTTON...".

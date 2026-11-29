@@ -12,7 +12,7 @@ import { DEFAULT_CHANNEL } from './channels';
 import type { Reaction } from './sim/channel';
 import { PLAYER } from './sim/config';
 import type { Checkpoint } from './sim/types';
-import { XBOX } from './platform';
+import { XBOX, claimController } from './platform';
 
 type State = 'menu' | 'playing' | 'paused' | 'break' | 'results';
 
@@ -48,6 +48,7 @@ const soundNote = document.createElement('div');
 soundNote.className = 'soundnote';
 app.appendChild(soundNote);
 app.classList.toggle('tv', XBOX);
+claimController();
 let soundHeld = 0, pictureLost = false;
 function soundNotice() {
   const wanted = settings.sfx > 0 || settings.music > 0;
