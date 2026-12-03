@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import glbData from '../../assets/models/char_contestant.glb?inline';
+import glbData from '../../assets/models/packed/char_contestant.glb?inline';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { loadGLB } from './glb';
 import { PAL, merge, part, toyMaterial } from './models';
