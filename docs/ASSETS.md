@@ -76,6 +76,14 @@ Triangle budgets (guide for stable frame rate on tablets and phones):
 
 ## 3. Into the game
 
+The game loads the **packed** models in `assets/models/packed/` (about 70% smaller: meshoptimizer geometry compression, unpacked in `src/render/glb.ts` by MeshoptDecoder). After Blender writes a model to `assets/models/`, run
+
+```bash
+scripts/pack-models.sh assets/models assets/models/packed -vnf
+```
+
+`-vnf` keeps normals as plain numbers: the view merges model parts with code-made shapes, and a merge needs both kinds to match.
+
 Code-built stand-ins live in `src/render/models.ts` and `src/render/arena.ts`. They show for
 a moment while the models are read, and stay as the fallback if a model fails to load.
 
