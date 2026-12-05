@@ -90,9 +90,27 @@ export class Input {
     return { el, knob };
   }
 
+  /** Touch movement: false = the floating MOVE stick, true = a fixed see-through D-pad (OPTIONS > TOUCH CONTROLS). */
+  dpad = false;
+  private dpadEl: HTMLElement | null = null;
+  setDpad(on: boolean) { this.dpad = on; this.touchLayer.classList.toggle('dp', on); }
+  /** The D-pad's 8 directions from where the thumb is, relative to its centre. */
+  private dpadDir(s: TouchStick): [number, number] {
+    const dx = s.x - s.ox, dy = s.y - s.oy;
+    if (Math.hypot(dx, dy) < (this.dpadEl?.offsetWidth || 160) * 0.12) return [0, 0];
+    const a = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4);
+    return [Math.round(Math.cos(a)), Math.round(Math.sin(a))];
+  }
+
   private initTouch() {
     const layer = this.touchLayer;
     const mv = this.makeStick('move', 'MOVE'), am = this.makeStick('aim', 'FIRE');
+    const dp = document.createElement('div');
+    dp.className = 'tdpad';
+    dp.innerHTML = '<b></b><i class="u"></i><i class="r"></i><i class="d"></i><i class="l"></i>';
+    layer.appendChild(dp); this.dpadEl = dp;
+    const arms = Array.from(dp.querySelectorAll('i')) as HTMLElement[];
+    const showArms = (x: number, y: number) => { for (const a of arms) a.classList.toggle('on', (a.className.startsWith('u') && y < 0) || (a.className.startsWith('d') && y > 0) || (a.className.startsWith('l') && x < 0) || (a.className.startsWith('r') && x > 0)); };
     // On a phone or tablet the sticks are on screen before the first touch.
     this.touchDevice = !XBOX && (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0);
     if (this.touchDevice) layer.classList.add('used');
@@ -102,6 +120,7 @@ export class Input {
     layer.appendChild(dashBtn);
     const R = 56;
     const place = (s: TouchStick) => {
+      if (s.el === dp) { const [x, y] = this.dpadDir(s); showArms(x, y); return; }
       let dx = s.x - s.ox, dy = s.y - s.oy;
       const l = Math.hypot(dx, dy);
       if (l > R) { dx = (dx / l) * R; dy = (dy / l) * R; }
@@ -109,14 +128,17 @@ export class Input {
       s.el.classList.add('on');
       s.knob.style.transform = `translate(${dx}px,${dy}px)`;
     };
-    const release = (s: TouchStick) => { s.el.classList.remove('on'); s.el.style.left = ''; s.el.style.top = ''; s.knob.style.transform = ''; };
+    const release = (s: TouchStick) => {
+      if (s.el === dp) { showArms(0, 0); return; }
+     s.el.classList.remove('on'); s.el.style.left = ''; s.el.style.top = ''; s.knob.style.transform = ''; };
     layer.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse') return;
       this.touchUsed = true; this.mouseActive = false; this.padUsed = false;
       layer.classList.add('used');
       if (e.target === dashBtn) { this.touchDash = true; e.preventDefault(); return; }
       const left = e.clientX < window.innerWidth / 2;
-      if (left && !this.moveStick) { this.moveStick = { id: e.pointerId, ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY, ...mv }; place(this.moveStick); }
+      if (left && !this.moveStick && this.dpad) { const r = dp.getBoundingClientRect(); this.moveStick = { id: e.pointerId, ox: r.left + r.width / 2, oy: r.top + r.height / 2, x: e.clientX, y: e.clientY, el: dp, knob: dp }; place(this.moveStick); }
+      else if (left && !this.moveStick) { this.moveStick = { id: e.pointerId, ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY, ...mv }; place(this.moveStick); }
       else if (!left && !this.aimStick) { this.aimStick = { id: e.pointerId, ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY, ...am }; place(this.aimStick); }
       e.preventDefault();
     });
@@ -137,6 +159,7 @@ export class Input {
 
   private touchVec(s: TouchStick | null): [number, number] {
     if (!s) return [0, 0];
+    if (s.el === this.dpadEl) { const [x, y] = this.dpadDir(s); const n = Math.hypot(x, y) || 1; return [x / n, y / n]; }
     const R = 56;
     const dx = (s.x - s.ox) / R, dy = (s.y - s.oy) / R;
     const l = Math.hypot(dx, dy);

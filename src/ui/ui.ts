@@ -21,6 +21,8 @@ export interface Settings {
   recorded: boolean;
   /** The Host's spoken lines. */
   voice: boolean;
+  /** Touch movement: a fixed D-pad instead of the floating MOVE stick. */
+  dpad?: boolean;
 }
 export type ScreenId = 'none' | 'title' | 'arenas' | 'credits' | 'how' | 'settings' | 'pause' | 'break' | 'results';
 export type BannerStyle = 'title' | 'round' | 'boss' | 'break' | 'small';
@@ -297,6 +299,8 @@ export class UI {
     this.add(l, 'SCREEN SHAKE', sh, { value: () => (s.shake ? 'ON' : 'OFF'), left: sh, right: sh });
     const crt = () => { s.crt = !s.crt; this.h.settingsChanged(); };
     this.add(l, 'TV SCAN LINES', crt, { value: () => (s.crt ? 'ON' : 'OFF'), left: crt, right: crt });
+    const dpd = () => { s.dpad = !s.dpad; this.h.settingsChanged(); };
+    if (!XBOX) this.add(l, 'TOUCH CONTROLS', dpd, { value: () => (s.dpad ? 'D-PAD' : 'JOYSTICK'), left: dpd, right: dpd, id: 'touchcontrols' });
     // not on an Xbox: a controller button may not ask for full screen there (hold the View button instead)
     if (document.fullscreenEnabled && !XBOX) this.add(l, 'FULL SCREEN', () => this.h.fullscreen());
     this.add(l, 'HOW TO PLAY', () => this.show('how'), { icon: 'info', id: 'how' });
