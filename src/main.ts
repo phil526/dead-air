@@ -101,6 +101,7 @@ function applySettings() {
   if (view.quality !== settings.quality) view.setQuality(settings.quality);
   view.glowOn = settings.glow;
   app.classList.toggle('crt', settings.crt);
+  input.setDpad(!!settings.dpad);
   save('deadair.settings', settings);
 }
 
