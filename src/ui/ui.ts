@@ -11,7 +11,7 @@ import type { MenuInput } from '../input/input';
 import type { Quality } from '../render/view';
 import { ART } from '../render/pictures';
 import type { Taunt } from './taunts';
-import { XBOX } from '../platform';
+import { XBOX, ARCADE, goToArcade } from '../platform';
 import clipSheet from '../assets/video/host_welcome_clip.webp';
 import CLIP from '../assets/video/host_welcome_clip.json';
 
@@ -60,6 +60,7 @@ const ICON: Record<string, string> = {
   redo: '<path d="M12 4a8 8 0 1 0 7.700 10h-2.600A5.500 5.500 0 1 1 12 6.500c1.500 0 2.900.6 3.900 1.600L13 11h8V3l-3.300 3.300A8 8 0 0 0 12 4z"/>',
   exit: '<path d="M10 3H4v18h6v-2.500H6.500v-13H10zm5.500 4.500L13.700 9.300l1.500 1.500H9v2.400h6.200l-1.500 1.500 1.800 1.800L20 12z"/>',
   back: '<path d="M11 5l-8 7 8 7v-4.500h10v-5H11z"/>',
+  home: '<path d="M12 3L2 11.500h3V21h5.500v-6h3v6H19v-9.500h3z"/>',
 };
 const icon = (name: string) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[name] || ''}</svg>`;
 
@@ -195,6 +196,7 @@ export class UI {
     this.add(l, 'ARENAS', () => this.show('arenas'), { icon: 'pin', id: 'arenas' });
     this.add(l, 'OPTIONS', () => this.show('settings'), { icon: 'gear', id: 'options' });
     this.add(l, 'CREDITS', () => this.show('credits'), { icon: 'info', id: 'credits' });
+    if (ARCADE) this.add(l, 'BACK TO ARCADE', goToArcade, { icon: 'home', id: 'arcade' });
   }
 
   // The Host's welcome on the main menu: the 2D motion clip made from the approved WELCOME picture
@@ -314,6 +316,7 @@ export class UI {
     this.add(l, 'RESTART ROUND', () => this.h.restartRound(), { icon: 'redo', id: 'restartRound' });
     this.add(l, 'OPTIONS', () => this.show('settings'), { icon: 'gear', id: 'options' });
     this.add(l, 'QUIT TO MENU', () => this.h.quit(), { icon: 'exit', id: 'quit' });
+    if (ARCADE) this.add(l, 'BACK TO ARCADE', goToArcade, { icon: 'home', id: 'arcade' });
   }
 
   /** Sets up the next commercial break: the adverts on offer and what the Host has to say. */
