@@ -27,7 +27,7 @@ export function claimController() {
  * BACK TO ARCADE, which opens the arcade's home page. Hidden on the Claude link and elsewhere
  * (add ?arcade to the address to show it anywhere).
  */
-export const ARCADE = location.hostname === 'phil526.github.io' || new URLSearchParams(location.search).has('arcade');
+export const ARCADE = /^(phil526\.github\.io|(www\.)?trocaderoarcade\.com)$/.test(location.hostname) || new URLSearchParams(location.search).has('arcade');
 export const ARCADE_URL = 'https://phil526.github.io/';
 /** Leaves for the arcade's home page, a moment after the menu sound has started. */
 export function goToArcade() { setTimeout(() => { location.href = ARCADE_URL; }, 200); }
