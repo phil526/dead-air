@@ -172,7 +172,7 @@ export class Input {
   get pointerMoving(): boolean { return performance.now() - this.mouseMovedAt < 4000; }
 
   pads(): Gamepad[] {
-    const list = navigator.getGamepads ? navigator.getGamepads() : [];
+    const list = navigator.getGamepads ? ((globalThis as typeof globalThis & { TrocaderoPad?: { read(): ReturnType<Navigator['getGamepads']> } }).TrocaderoPad?.read() ?? navigator.getGamepads()) : [];
     const out: Gamepad[] = [];
     for (const p of list) if (p && p.connected && p.axes.length >= 2 && p.buttons.length >= 4) out.push(p);
     return out;
@@ -221,8 +221,8 @@ export class Input {
     }
     inp.ax = rx; inp.az = ry;
     const aiming = Math.hypot(rx, ry) > 0.3;
-    inp.fire = aiming || btn(7) || btn(5) || btn(2) || btn(3) || btn(1);
-    inp.dash = btn(6) || btn(4) || btn(0);
+    inp.fire = aiming || btn(7) || btn(5) || btn(2) || btn(3);
+    inp.dash = btn(6) || btn(4) || btn(0) || btn(1);
     this.assist(world, id, inp);
     if (aiming || inp.fire || inp.dash || Math.hypot(lx, ly) > 0.3) { this.padUsed = true; this.mouseActive = false; }
     return inp;
